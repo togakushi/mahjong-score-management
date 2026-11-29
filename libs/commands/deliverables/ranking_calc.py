@@ -41,14 +41,11 @@ def aggregation(m: "MessageParserProtocol") -> None:
         m.status.result = False
         return
 
+    results_info = g.params.read_data("RESULTS_INFO").query("id==0").drop(columns=["id", "seat"])
+    record_info = g.params.read_data("RECORD_INFO").query("id==0").drop(columns=["id", "seat"])
+
     df = (
-        pd.concat(
-            [
-                g.params.read_data("RESULTS_INFO").query("id==0").drop(columns=["id", "seat"]),
-                g.params.read_data("RECORD_INFO").query("id==0").drop(columns=["id", "seat", "name"]),
-            ],
-            axis=1,
-        )
+        results_info.merge(record_info, on="name", how="inner")
         .drop(columns=["first_game", "last_game", "first_comment", "last_comment"])
         .query("count>=@g.params.stipulated")
     )
@@ -80,7 +77,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
     data["ゲーム参加率"] = (
         pd.DataFrame(
             {
-                "rank": df["participation_rate"].rank(ascending=False, method="dense").astype("int"),
+                "rank": df["participation_rate"].rank(ascending=False, method="dense").astype("Int64"),
                 "name": df["name"],
                 "participation_rate": df["participation_rate"] * 100,
                 "count": df["count"],
@@ -93,7 +90,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
     data["通算ポイント"] = (
         pd.DataFrame(
             {
-                "rank": df["total_point"].rank(ascending=False, method="dense").astype("int"),
+                "rank": df["total_point"].rank(ascending=False, method="dense").astype("Int64"),
                 "name": df["name"],
                 "total_point": df["total_point"],
                 "count": df["count"],
@@ -105,7 +102,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
     data["平均ポイント"] = (
         pd.DataFrame(
             {
-                "rank": df["avg_point"].rank(ascending=False, method="dense").astype("int"),
+                "rank": df["avg_point"].rank(ascending=False, method="dense").astype("Int64"),
                 "name": df["name"],
                 "avg_point": df["avg_point"],
                 "total_point": df["total_point"],
@@ -118,7 +115,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
     data["平均収支"] = (
         pd.DataFrame(
             {
-                "rank": df["avg_balance"].rank(ascending=False, method="dense").astype("int"),
+                "rank": df["avg_balance"].rank(ascending=False, method="dense").astype("Int64"),
                 "name": df["name"],
                 "avg_balance": df["avg_balance"],
                 "rpoint_avg": df["rpoint_avg"] * 100,
@@ -131,7 +128,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
     data["トップ率"] = (
         pd.DataFrame(
             {
-                "rank": df["rank1_rate"].rank(ascending=False, method="dense").astype("int"),
+                "rank": df["rank1_rate"].rank(ascending=False, method="dense").astype("Int64"),
                 "name": df["name"],
                 "rank1_rate": df["rank1_rate"] * 100,
                 "rank1": df["rank1"],
@@ -145,7 +142,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
         data["ラス回避率"] = (
             pd.DataFrame(
                 {
-                    "rank": df["top2_rate"].rank(ascending=False, method="dense").astype("int"),
+                    "rank": df["top2_rate"].rank(ascending=False, method="dense").astype("Int64"),
                     "name": df["name"],
                     "top2_rate": df["top2_rate"] * 100,
                     "top2": df["rank1"] + df["rank2"],
@@ -159,7 +156,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
         data["連対率"] = (
             pd.DataFrame(
                 {
-                    "rank": df["top2_rate"].rank(ascending=False, method="dense").astype("int"),
+                    "rank": df["top2_rate"].rank(ascending=False, method="dense").astype("Int64"),
                     "name": df["name"],
                     "top2_rate": df["top2_rate"] * 100,
                     "top2": df["rank1"] + df["rank2"],
@@ -172,7 +169,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
         data["ラス回避率"] = (
             pd.DataFrame(
                 {
-                    "rank": df["top3_rate"].rank(ascending=False, method="dense").astype("int"),
+                    "rank": df["top3_rate"].rank(ascending=False, method="dense").astype("Int64"),
                     "name": df["name"],
                     "top3_rate": df["top3_rate"] * 100,
                     "top3": df["rank1"] + df["rank2"] + df["rank3"],
@@ -185,7 +182,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
     data["トビ率"] = (
         pd.DataFrame(
             {
-                "rank": df["flying_rate"].rank(ascending=True, method="dense").astype("int"),
+                "rank": df["flying_rate"].rank(ascending=True, method="dense").astype("Int64"),
                 "name": df["name"],
                 "flying_rate": df["flying_rate"] * 100,
                 "flying": df["flying"],
@@ -198,7 +195,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
     data["平均順位"] = (
         pd.DataFrame(
             {
-                "rank": df["rank_avg"].rank(ascending=True, method="dense").astype("int"),
+                "rank": df["rank_avg"].rank(ascending=True, method="dense").astype("Int64"),
                 "name": df["name"],
                 "rank_avg": [f"{x.rank_avg:.2f}" for x in df.itertuples()],
                 "rank_distr": df["rank_distr"],
@@ -211,7 +208,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
     data["役満和了率"] = (
         pd.DataFrame(
             {
-                "rank": df["yakuman_rate"].rank(ascending=False, method="dense").astype("int"),
+                "rank": df["yakuman_rate"].rank(ascending=False, method="dense").astype("Int64"),
                 "name": df["name"],
                 "yakuman_rate": df["yakuman_rate"] * 100,
                 "yakuman": df["yakuman"],
@@ -224,7 +221,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
     data["最大素点"] = (
         pd.DataFrame(
             {
-                "rank": df["rpoint_max"].rank(ascending=False, method="dense").astype("int"),
+                "rank": df["rpoint_max"].rank(ascending=False, method="dense").astype("Int64"),
                 "name": df["name"],
                 "rpoint_max": df["rpoint_max"] * 100,
                 "point_max": df["point_max"],
@@ -237,7 +234,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
     data["連続トップ"] = (
         pd.DataFrame(
             {
-                "rank": df["top1_max"].rank(ascending=False, method="dense").astype("int"),
+                "rank": df["top1_max"].rank(ascending=False, method="dense").astype("Int64"),
                 "name": df["name"],
                 "top1_max": df["top1_max"],
                 "count": df["count"],
@@ -250,7 +247,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
         data["連続ラス回避"] = (
             pd.DataFrame(
                 {
-                    "rank": df["top2_max"].rank(ascending=False, method="dense").astype("int"),
+                    "rank": df["top2_max"].rank(ascending=False, method="dense").astype("Int64"),
                     "name": df["name"],
                     "top2_max": df["top2_max"],
                     "count": df["count"],
@@ -263,7 +260,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
         data["連続連対"] = (
             pd.DataFrame(
                 {
-                    "rank": df["top2_max"].rank(ascending=False, method="dense").astype("int"),
+                    "rank": df["top2_max"].rank(ascending=False, method="dense").astype("Int64"),
                     "name": df["name"],
                     "top2_max": df["top2_max"],
                     "count": df["count"],
@@ -272,10 +269,11 @@ def aggregation(m: "MessageParserProtocol") -> None:
             .sort_values(by=["rank", "count"], ascending=[True, False])
             .query("rank <= @g.params.ranked and top2_max > 1")
         )
+
         data["連続ラス回避"] = (
             pd.DataFrame(
                 {
-                    "rank": df["top3_max"].rank(ascending=False, method="dense").astype("int"),
+                    "rank": df["top3_max"].rank(ascending=False, method="dense").astype("Int64"),
                     "name": df["name"],
                     "top3_max": df["top3_max"],
                     "count": df["count"],
@@ -310,12 +308,12 @@ def aggregation(m: "MessageParserProtocol") -> None:
     # 総合ランキング
     work_df = pd.concat([df.set_index("name")["rank"] for df in overall_ranking], axis=1)
     work_df = work_df.fillna(len(work_df) + 1)
-    work_df["evaluation"] = work_df.sum(axis=1).astype("int")
+    work_df["evaluation"] = work_df.sum(axis=1).astype("Int64")
 
     overall_df = (
         pd.DataFrame(
             {
-                "rank": work_df["evaluation"].rank(ascending=True, method="dense").astype("int"),
+                "rank": work_df["evaluation"].rank(ascending=True, method="dense").astype("Int64"),
                 "evaluation": work_df["evaluation"],
             }
         )
