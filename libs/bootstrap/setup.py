@@ -91,6 +91,7 @@ def resultdb(database_file: Union[str, Path]) -> None:
     resultdb.execute(dbutil.query("CREATE_VIEW_GAME_RESULTS").replace("<time_adjust>", str(g.cfg.setting.time_adjust)))
     resultdb.execute(dbutil.query("CREATE_VIEW_GAME_INFO"))
     resultdb.execute(dbutil.query("CREATE_VIEW_REGULATIONS"))
+    resultdb.execute(dbutil.query("CREATE_VIEW_RECORD_DATA"))
 
     # INDEX
     resultdb.execute(dbutil.query("CREATE_INDEX"))
