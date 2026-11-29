@@ -462,8 +462,9 @@ class PlaceholderBuilder(ParameterData):
             print(f">>> params={self.placeholder()}")
             print(f">>> SQL: {keyword} -> {self.database_file}\n{self.named_query(query)}")
 
+        query_start_time = ExtDt().dt.timestamp()
+        query_end_time = None
         try:
-            query_start_time = ExtDt().dt.timestamp()
             df = pd.read_sql(
                 sql=query,
                 con=dbutil.connection(self.database_file),
@@ -475,6 +476,7 @@ class PlaceholderBuilder(ParameterData):
             logging.error("SQL: %s, DATABASE: %s", keyword, self.database_file)
             logging.error("params=%s", self.placeholder())
             logging.error("query: %s", self.named_query(query))
+            raise
 
         # 匿名化
         if anonymization and self.anonymous:
@@ -487,5 +489,6 @@ class PlaceholderBuilder(ParameterData):
             print("=" * 80)
             print(df.to_string())
 
-        logging.debug("SQL: %s, time: %s", keyword, query_end_time - query_start_time)
+        if query_end_time is not None:
+            logging.debug("SQL: %s, time: %s", keyword, query_end_time - query_start_time)
         return df
