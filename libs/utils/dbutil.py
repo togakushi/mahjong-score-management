@@ -108,6 +108,7 @@ def query(keyword: str) -> str:
         "CREATE_VIEW_GAME_RESULTS": "view/game_results.sql",
         "CREATE_VIEW_GAME_INFO": "view/game_info.sql",
         "CREATE_VIEW_REGULATIONS": "view/regulations.sql",
+        "CREATE_VIEW_RECORD_DATA": "view/record_data.sql",
         # INDEX作成
         "CREATE_INDEX": "table/index.sql",
         # 情報取得
