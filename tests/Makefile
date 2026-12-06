@@ -19,6 +19,18 @@ docs-user:
 	uv run sphinx-build -M clean docs/manual/source/ docs/manual/build --conf-dir docs/manual/
 	uv run sphinx-build -M html docs/manual/source/ docs/manual/build --conf-dir docs/manual/
 
+# -- tests
+VERSIONS := 3.12 3.13 3.14 3.15
+TESTS := $(addprefix test-, $(VERSIONS))
+.PHONY: test-all $(TESTS)
+
+test-all: $(TESTS)
+test-%: export UV_PROJECT_ENVIRONMENT = .venv-$*
+$(TESTS): test-%:
+	uv sync --python $* --upgrade
+	uv lock --python $* --upgrade
+	uv run --python $* pytest
+
 # --
 prospector:
 	@uv run prospector -W mccabe ..

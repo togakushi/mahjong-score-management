@@ -121,7 +121,7 @@ slackセクション
    * - .. integrations_section:: default_rule
           :category: slack_channel section
 
-     - *ルール識別子* 未指定に使用するデフォルト値
+     - `ルール識別子` 未指定に使用するデフォルト値
      - 文字列
      - 引継
      - `main-config` の `setting-section` より優先される
