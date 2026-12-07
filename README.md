@@ -2,19 +2,15 @@
 
 麻雀のスコアを記録・集計するツール。
 
-Slack または Discord との連携により、プレイヤーの成績を自動記録し、ランキングやグラフで可視化する。
+Slack または Discord との連携により、プレイヤーの成績を記録し、ランキングやグラフで可視化する。
 
 ## 概要
 
 本プロジェクトは麻雀プレイヤーのスコア管理を自動化し、以下を実現する：
 
-* スコアの自動記録と集計
-* プレイヤー成績の可視化（グラフ、ランキング）
+* スコアの記録と集計
+* 成績の可視化（グラフ、ランキング）
 * 複数プラットフォーム（Slack、Discord）への対応
-
-## 環境要件
-
-* **Python**: 3.12 ～ 3.15
 
 ## 主な機能
 
@@ -53,13 +49,15 @@ Slack または Discord との連携により、プレイヤーの成績を自�
 * **ランキング出力**（ [詳細](https://togakushi.github.io/mahjong-score-management/manual/users/functions/analysis/ranking.html) ）
   * 記録されたスコアを集計し、プレイヤーランキングを出力する。
 
-## セットアップ
+## 環境要件
 
-プラットフォーム別のセットアップガイド：
+* **Python**: 3.12 ～ 3.15
+
+### セットアップガイド
 
 * [Slack 連携](https://togakushi.github.io/mahjong-score-management/manual/admins/setting/for_slack/index.html)
 * [Discord 連携](https://togakushi.github.io/mahjong-score-management/manual/admins/setting/for_discord/index.html)
 
-## ドキュメント
+### ドキュメント
 
 * [プロジェクトサイト](https://togakushi.github.io/mahjong-score-management/)
