@@ -60,4 +60,4 @@ Slack または Discord との連携により、プレイヤーの成績を記�
 
 ### ドキュメント
 
-* [プロジェクトサイト](https://togakushi.github.io/mahjong-score-management/)
+* [プロジェクトサイト](https://togakushi.github.io/mahjong-score-management/manual/)
