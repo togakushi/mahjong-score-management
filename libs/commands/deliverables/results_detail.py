@@ -485,7 +485,7 @@ def versus_data() -> str:
         str: 出力メッセージ
 
     """
-    df = g.params.read_data("SUMMARY_versus")
+    df = g.params.read_data("SUMMARY_VERSUS_MATRIX")
     mapping_dict = g.params.mapping_dict
 
     if df.empty:
