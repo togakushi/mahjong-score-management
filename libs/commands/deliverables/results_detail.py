@@ -497,8 +497,8 @@ def versus_data() -> str:
         df["vs_name"] = df["vs_name"].replace(mapping_dict)
 
     data_list: list[list[str]] = []
-    for _, r in df.iterrows():
-        data_list.append([r["vs_name"], f"{r['game']} 戦", f"{r['win']} 勝", f"{r['lose']} 敗", f"({r['win%']:6.2f}%)"])
+    for r in df.itertuples(index=False):
+        data_list.append([f"{r.vs_name}", f"{r.game} 戦", f"{r.win} 勝", f"{r.lose} 敗", f"({r.win_rate:6.2f}%)"])
 
     output = table2ascii(
         # header=["対戦相手", "対戦数", "勝", "負", "勝率"],
