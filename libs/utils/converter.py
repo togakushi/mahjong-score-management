@@ -167,12 +167,8 @@ def df_to_text_table2(df: pd.DataFrame, options: StyleOptions, limit: int = 2000
 
         # ボディ
         body: list[list[Any]] = []
-        data: list[Any] = []
-        for idx, item in chk_df.iterrows():
-            data.clear()
-            data.append(idx)
-            data.extend(item.to_list())
-            body.append(data.copy())
+        for row in chk_df.itertuples(name=None):
+            body.append(row)
 
         output = table2ascii(
             header=header,

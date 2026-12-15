@@ -2,7 +2,7 @@
 月間上位
 """
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -49,16 +49,19 @@ def plot(m: "MessageParserProtocol") -> None:
 
     # 集計
     results: dict[str, Any] = {}
-    for _, v in results_df.iterrows():
-        results[v["collection"]] = {}
-        results[v["collection"]]["集計月"] = v["collection"]
+    for v in results_df.itertuples(index=False):
+        collection = cast(str, v.collection)
+        results[collection] = {}
+        results[collection]["集計月"] = collection
         for x in range(1, 6):
-            if v.isna()[f"point{x}"]:
-                results[v["collection"]][f"{x}位"] = "該当者なし"
+            point_col = f"point{x}"
+            point_val = getattr(v, point_col)
+            if pd.isna(point_val):
+                results[collection][f"{x}位"] = "該当者なし"
             else:
-                results[v["collection"]][f"{x}位"] = "{} ({}pt)".format(
-                    v[f"name{x}"],
-                    str("{:+}".format(v[f"point{x}"])).replace("-", "▲"),
+                results[collection][f"{x}位"] = "{} ({}pt)".format(
+                    getattr(v, f"name{x}"),
+                    str("{:+}".format(point_val)).replace("-", "▲"),
                 )
 
     # グラフ設定
