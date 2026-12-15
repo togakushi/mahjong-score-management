@@ -166,7 +166,7 @@ def df_to_text_table2(df: pd.DataFrame, options: StyleOptions, limit: int = 2000
             header.insert(0, "")
 
         # ボディ
-        body: list[list[Any]] = []
+        body: list[tuple[Any]] = []
         for row in chk_df.itertuples(name=None):
             body.append(row)
 
