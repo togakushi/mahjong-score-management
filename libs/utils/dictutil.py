@@ -303,7 +303,7 @@ def rename_dicts(columns: list[str], options: StyleOptions = StyleOptions()) -> 
         "rpoint_min": "最小素点",
         # 直接対決
         "results": "対戦結果",
-        "win%": "勝率",
+        "win_rate": "勝率",
         "my_point_sum": "獲得ポイント(自分)",
         "my_point_avg": "平均ポイント(自分)",
         "vs_point_sum": "獲得ポイント(相手)",

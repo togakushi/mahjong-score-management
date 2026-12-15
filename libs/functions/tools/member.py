@@ -3,6 +3,7 @@ libs/functions/tools/member.py
 """
 
 import logging
+from contextlib import closing
 
 import pandas as pd
 
@@ -25,7 +26,8 @@ def export_data() -> None:
                 case _:
                     sql = f"select * from {table};"
 
-            df = pd.read_sql(sql, dbutil.connection(g.cfg.setting.database_file))
+            with closing(dbutil.connection(g.cfg.setting.database_file)) as conn:
+                df = pd.read_sql(sql, conn)
             # 整数値を維持
             if "team_id" in df.columns:
                 df["team_id"] = df["team_id"].astype("Int64")

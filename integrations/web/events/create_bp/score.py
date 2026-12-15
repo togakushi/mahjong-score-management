@@ -2,6 +2,7 @@
 integrations/web/events/score.py
 """
 
+from contextlib import closing
 from dataclasses import asdict
 from typing import TYPE_CHECKING, Any
 
@@ -42,25 +43,26 @@ def score_bp(adapter: "ServiceAdapter") -> Blueprint:
         m = adapter.parser()
 
         def score_table() -> str:
-            df = pd.read_sql(
-                sql="""
-                select
-                    '<input type="radio" name="ts" value="' || ts || '">' as '#',
-                    playtime,
-                    p1_name, p1_str,
-                    p2_name, p2_str,
-                    p3_name, p3_str,
-                    p4_name, p4_str,
-                    comment, source
-                from
-                    result
-                order by
-                    ts desc
-                limit 0, 10
-                ;
-                """,
-                con=dbutil.connection(g.cfg.setting.database_file),
-            )
+            with closing(dbutil.connection(g.cfg.setting.database_file)) as conn:
+                df = pd.read_sql(
+                    sql="""
+                    select
+                        '<input type="radio" name="ts" value="' || ts || '">' as '#',
+                        playtime,
+                        p1_name, p1_str,
+                        p2_name, p2_str,
+                        p3_name, p3_str,
+                        p4_name, p4_str,
+                        comment, source
+                    from
+                        result
+                    order by
+                        ts desc
+                    limit 0, 10
+                    ;
+                    """,
+                    con=conn,
+                )
             df = df.rename(columns=dictutil.rename_dicts(df.columns.to_list(), StyleOptions()))
 
             if not isinstance(df.columns, pd.MultiIndex):
@@ -81,7 +83,8 @@ def score_bp(adapter: "ServiceAdapter") -> Blueprint:
                 match request.form.get("action"):
                     case "modify":
                         sql = "select * from result where ts = :ts;"
-                        df = pd.read_sql(sql=sql, con=dbutil.connection(g.cfg.setting.database_file), params=data)
+                        with closing(dbutil.connection(g.cfg.setting.database_file)) as conn:
+                            df = pd.read_sql(sql=sql, con=conn, params=data)
                         data.update(next(iter(df.T.to_dict().values())))
                         return render_template("score_input.html", **data)
                     case "delete":

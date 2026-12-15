@@ -3,6 +3,7 @@ libs/functions/badge.py
 """
 
 import math
+from typing import cast
 
 import libs.global_value as g
 
@@ -132,11 +133,11 @@ def grade(name: str, detail: bool = True) -> str:
 
     result_df = g.params.read_data("SELECT_ALL_RESULTS")
     addition_expression = g.cfg.badge.grade.table.get("addition_expression", "0")
-    for _, data in result_df.iterrows():
-        rank = data["rank"]
-        rpoint = data["rpoint"]
-        addition_point = math.ceil(eval(addition_expression.format(rpoint=rpoint, origin_point=g.params.origin_point)))
-        point, grade_level = _promotion_check(grade_level, point + addition_point, rank)
+    for row in result_df.itertuples(index=False):
+        addition_point = math.ceil(
+            eval(addition_expression.format(rpoint=cast(int, row.rpoint), origin_point=g.params.origin_point)),
+        )
+        point, grade_level = _promotion_check(grade_level, point + addition_point, cast(int, row.rank))
 
     next_point = g.cfg.badge.grade.table["table"][grade_level]["point"][1]
     grade_name = g.cfg.badge.grade.table["table"][grade_level]["grade"]

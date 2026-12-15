@@ -3,6 +3,7 @@ libs/registry/team.py
 """
 
 import logging
+from contextlib import closing
 from typing import TYPE_CHECKING, TypedDict, cast
 
 import libs.global_value as g
@@ -171,13 +172,12 @@ def create(argument: list[str]) -> str:
         else:  # 登録処理
             ret, msg = validator.check_namepattern(team_name, "team")
             if ret:
-                resultdb = dbutil.connection(g.cfg.setting.database_file)
-                resultdb.execute(
-                    "insert into team(name) values (?)",
-                    (team_name,),
-                )
-                resultdb.commit()
-                resultdb.close()
+                with closing(dbutil.connection(g.cfg.setting.database_file)) as resultdb:
+                    resultdb.execute(
+                        "insert into team(name) values (?)",
+                        (team_name,),
+                    )
+                    resultdb.commit()
                 g.cfg.team.info = g.cfg.team.get_info
                 msg = f"チーム「{team_name}」を登録しました。"
                 logging.info("add new team: %s", team_name)
@@ -205,13 +205,13 @@ def delete(argument: list[str]) -> str:
         else:
             msg = modify.db_backup()
             team_id = [x["id"] for x in g.cfg.team.info if x["team"] == team_name][0]
-            resultdb = dbutil.connection(g.cfg.setting.database_file)
-            resultdb.execute("delete from team where id = ?", (team_id,))
-            resultdb.execute(
-                "update member set team_id = null where team_id = ?",
-                (team_id,),
-            )
-            resultdb.commit()
+            with closing(dbutil.connection(g.cfg.setting.database_file)) as resultdb:
+                resultdb.execute("delete from team where id = ?", (team_id,))
+                resultdb.execute(
+                    "update member set team_id = null where team_id = ?",
+                    (team_id,),
+                )
+                resultdb.commit()
             resultdb.close()
             g.cfg.team.info = g.cfg.team.get_info
             msg += f"\nチーム「{team_name}」を削除しました。"
@@ -266,13 +266,12 @@ def append(argument: list[str]) -> str:
         #    registration_flg = False
 
         if registration_flg and team_id:  # 登録処理
-            resultdb = dbutil.connection(g.cfg.setting.database_file)
-            resultdb.execute(
-                "update member set team_id = ? where name = ?",
-                (team_id, player_name),
-            )
-            resultdb.commit()
-            resultdb.close()
+            with closing(dbutil.connection(g.cfg.setting.database_file)) as resultdb:
+                resultdb.execute(
+                    "update member set team_id = ? where name = ?",
+                    (team_id, player_name),
+                )
+                resultdb.commit()
             g.cfg.team.info = g.cfg.team.get_info
             msg = f"チーム「{team_name}」に「{player_name}」を所属させました。"
             logging.info("team participation: %s -> %s", team_name, player_name)
@@ -296,8 +295,6 @@ def remove(argument: list[str]) -> str:
     """
     msg = "使い方が間違っています。"
 
-    resultdb = dbutil.connection(g.cfg.setting.database_file)
-
     if len(argument) == 1:
         msg = delete(argument)
 
@@ -320,13 +317,12 @@ def remove(argument: list[str]) -> str:
             registration_flg = False
 
         if registration_flg and team_id:  # 登録処理
-            resultdb = dbutil.connection(g.cfg.setting.database_file)
-            resultdb.execute(
-                "update member set team_id = null where name = ?",
-                (player_name,),
-            )
-            resultdb.commit()
-            resultdb.close()
+            with closing(dbutil.connection(g.cfg.setting.database_file)) as resultdb:
+                resultdb.execute(
+                    "update member set team_id = null where name = ?",
+                    (player_name,),
+                )
+                resultdb.commit()
             g.cfg.team.info = g.cfg.team.get_info
             msg = f"チーム「{team_name}」から「{player_name}」を離脱させました。"
             logging.info("team breakaway: %s -> %s", team_name, player_name)
@@ -344,12 +340,11 @@ def clear() -> str:
     """
     msg = modify.db_backup()
 
-    resultdb = dbutil.connection(g.cfg.setting.database_file)
-    resultdb.execute("update member set team_id = null;")
-    resultdb.execute("drop table team;")
-    resultdb.execute("delete from sqlite_sequence where name = 'team';")
-    resultdb.commit()
-    resultdb.close()
+    with closing(dbutil.connection(g.cfg.setting.database_file)) as resultdb:
+        resultdb.execute("update member set team_id = null;")
+        resultdb.execute("drop table team;")
+        resultdb.execute("delete from sqlite_sequence where name = 'team';")
+        resultdb.commit()
 
     setup.resultdb(g.cfg.setting.database_file)
     g.cfg.member.info = g.cfg.member.get_info

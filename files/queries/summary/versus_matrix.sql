@@ -29,7 +29,7 @@ select
     count() as game,
     count(my_rank < vs_rank or null) as win,
     count(my_rank > vs_rank or null) as lose,
-    round(cast(count(my_rank < vs_rank or null) AS real) / count() * 100, 2) as 'win%',
+    round(cast(count(my_rank < vs_rank or null) AS real) / count() * 100, 2) as 'win_rate',
     printf("%d 戦 %d 勝 %d 敗",
         count(),
         count(my_rank < vs_rank or null),

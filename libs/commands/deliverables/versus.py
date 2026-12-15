@@ -184,7 +184,7 @@ def tmpl_vs_table(data: dict[Any, Any]) -> str:
             [
                 textwrap.dedent(
                     f"""\
-                    対戦数：{data["game"]} 戦 {data["win"]} 勝 {data["lose"]} 敗 ({data["win%"]:.2f}%)
+                    対戦数：{data["game"]} 戦 {data["win"]} 勝 {data["lose"]} 敗 ({data["win_rate"]:.2f}%)
                     平均素点差：{(data["my_rpoint_avg"] - data["vs_rpoint_avg"]) * 100:+.0f} 点
                     獲得ポイント合計(自分)：{data["my_point_sum"]:+.1f}pt
                     獲得ポイント合計(相手)：{data["vs_point_sum"]:+.1f}pt

@@ -5,6 +5,7 @@ libs/domain/placeholder.py
 import logging
 import re
 import textwrap
+from contextlib import closing
 from dataclasses import dataclass, field, fields
 from math import ceil
 from typing import TYPE_CHECKING, Any, Literal, Optional, Union
@@ -465,11 +466,12 @@ class PlaceholderBuilder(ParameterData):
         query_start_time = ExtDt().dt.timestamp()
         query_end_time = None
         try:
-            df = pd.read_sql(
-                sql=query,
-                con=dbutil.connection(self.database_file),
-                params=self.placeholder(),
-            )
+            with closing(dbutil.connection(self.database_file)) as conn:
+                df = pd.read_sql(
+                    sql=query,
+                    con=conn,
+                    params=self.placeholder(),
+                )
             query_end_time = ExtDt().dt.timestamp()
         except pd.errors.DatabaseError as err:
             logging.error("DatabaseError: %s", err)

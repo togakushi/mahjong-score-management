@@ -2,7 +2,7 @@
 平均順位/平均素点の分散図
 """
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -76,10 +76,16 @@ def plot(m: "MessageParserProtocol") -> None:
     # 散布図（プレイヤー単位で色分け）
     cmap = plt.get_cmap("tab20", len(df))
     player_handles = []
-    for i, (name, row) in enumerate(df.iterrows()):
-        color = cmap(i)
-        plt.scatter(row["rank_avg"], row["rpoint_avg"], s=row["count"] * 2, alpha=0.8, color=color)
-        resid_ols = f"{row['resid_ols']:.1f}点".replace("-", "▲")
+    for idx, row in enumerate(df.itertuples()):
+        color = cmap(idx)
+        plt.scatter(
+            cast(float, row.rank_avg),
+            cast(float, row.rpoint_avg),
+            s=cast(int, row.count) * 2,
+            alpha=0.8,
+            color=color,
+        )
+        resid_ols = f"{row.resid_ols:.1f}点".replace("-", "▲")
         player_handles.append(
             Line2D(
                 [0],
@@ -88,7 +94,7 @@ def plot(m: "MessageParserProtocol") -> None:
                 color="w",
                 markerfacecolor=color,
                 markersize=7,
-                label=f"{name} : {row['count']}G / {row['rank_avg']:.2f} / {row['rpoint_avg']:.1f}点 / {resid_ols}",
+                label=f"{row.Index} : {row.count}G / {row.rank_avg:.2f} / {row.rpoint_avg:.1f}点 / {resid_ols}",
             )
         )
 
