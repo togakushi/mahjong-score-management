@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="_static/classic.css?v=67a6116b" />
     <link rel="stylesheet" type="text/css" href="_static/pydoctheme.css?v=eb97cc3c" />
     
-    <script src="_static/documentation_options.js?v=cc1e0644"></script>
+    <script src="_static/documentation_options.js?v=9f9b922e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     
@@ -65,6 +65,84 @@
     <ul>
 <li><a class="reference internal" href="#">libs.types module</a><ul>
 <li><a class="reference internal" href="#libs.types.MessageType"><code class="docutils literal notranslate"><span class="pre">MessageType</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap"><code class="docutils literal notranslate"><span class="pre">QueryMap</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.QueryType"><code class="docutils literal notranslate"><span class="pre">QueryMap.QueryType</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.MEMBER"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.MEMBER</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.ALIAS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.ALIAS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.TEAM"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.TEAM</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.RESULT"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.RESULT</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.REMARKS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.REMARKS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.WORDS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.WORDS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.RULE"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.RULE</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.INDEX"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.INDEX</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.__new__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView.INDIVIDUAL_RESULTS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView.INDIVIDUAL_RESULTS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView.GAME_RESULTS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView.GAME_RESULTS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView.GAME_INFO"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView.GAME_INFO</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView.REGULATIONS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView.REGULATIONS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView.RECORD_DATA"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView.RECORD_DATA</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView.__new__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.GAME"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.GAME</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.RESULTS"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.RESULTS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.MEMBER"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.MEMBER</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.TEAM"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.TEAM</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.REMARKS"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.REMARKS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.RECORD"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.RECORD</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.RANK"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.RANK</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.__new__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.GAMEDATA"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.GAMEDATA</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.DETAILS"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.DETAILS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.DETAILS2"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.DETAILS2</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.RESULTS"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.RESULTS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.CONSECUTIVE"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.CONSECUTIVE</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.TOTAL"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.TOTAL</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.VERSUS_MATRIX"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.VERSUS_MATRIX</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.__new__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Ranking"><code class="docutils literal notranslate"><span class="pre">QueryMap.Ranking</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.Ranking.RESULTS"><code class="docutils literal notranslate"><span class="pre">QueryMap.Ranking.RESULTS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Ranking.RATINGS"><code class="docutils literal notranslate"><span class="pre">QueryMap.Ranking.RATINGS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Ranking.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.Ranking.__new__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.PERSONAL_DATA"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.PERSONAL_DATA</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.COUNT_DATA"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.COUNT_DATA</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.GAME_STATISTICS"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.GAME_STATISTICS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.RESULTS_LIST"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.RESULTS_LIST</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.WINNER"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.WINNER</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.MATRIX_TABLE"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.MATRIX_TABLE</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.COUNT_MOVING"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.COUNT_MOVING</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.__new__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.RESULT_INSERT"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.RESULT_INSERT</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.RESULT_UPDATE"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.RESULT_UPDATE</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.RESULT_DELETE"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.RESULT_DELETE</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.REMARKS_SELECT"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.REMARKS_SELECT</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.REMARKS_INSERT"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.REMARKS_INSERT</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.REMARKS_DELETE_ALL"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.REMARKS_DELETE_ALL</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.REMARKS_DELETE_ONE"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.REMARKS_DELETE_ONE</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.REMARKS_DELETE_COMPAR"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.REMARKS_DELETE_COMPAR</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.WORDS_INSERT"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.WORDS_INSERT</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.SELECT_ALL_RESULTS"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.SELECT_ALL_RESULTS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.__new__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li><a class="reference internal" href="#libs.types.MessageStatus"><code class="docutils literal notranslate"><span class="pre">MessageStatus</span></code></a><ul>
 <li><a class="reference internal" href="#libs.types.MessageStatus.APPEND"><code class="docutils literal notranslate"><span class="pre">MessageStatus.APPEND</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.MessageStatus.CHANGED"><code class="docutils literal notranslate"><span class="pre">MessageStatus.CHANGED</span></code></a></li>
@@ -144,11 +222,11 @@
 <li><a class="reference internal" href="#libs.types.StyleOptions.DataKind.REMARKS_OTHER"><code class="docutils literal notranslate"><span class="pre">StyleOptions.DataKind.REMARKS_OTHER</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#libs.types.StyleOptions.__init__"><code class="docutils literal notranslate"><span class="pre">StyleOptions.__init__()</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.title"><code class="docutils literal notranslate"><span class="pre">StyleOptions.title</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.key_title"><code class="docutils literal notranslate"><span class="pre">StyleOptions.key_title</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.sub_title"><code class="docutils literal notranslate"><span class="pre">StyleOptions.sub_title</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.format_type"><code class="docutils literal notranslate"><span class="pre">StyleOptions.format_type</span></code></a></li>
-<li><a class="reference internal" href="#libs.types.StyleOptions.__init__"><code class="docutils literal notranslate"><span class="pre">StyleOptions.__init__()</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.base_name"><code class="docutils literal notranslate"><span class="pre">StyleOptions.base_name</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.codeblock"><code class="docutils literal notranslate"><span class="pre">StyleOptions.codeblock</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.show_index"><code class="docutils literal notranslate"><span class="pre">StyleOptions.show_index</span></code></a></li>
@@ -336,6 +414,340 @@
 <li><p><em>Path</em>: ファイルパス(アップロード処理)</p></li>
 <li><p><em>DataFrame</em>: 表データ</p></li>
 </ul>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="libs.types.QueryMap">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">libs.types.</span></span><span class="sig-name descname"><span class="pre">QueryMap</span></span><a class="headerlink" href="#libs.types.QueryMap" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>SQLクエリマップ</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.QueryType">
+<span class="sig-name descname"><span class="pre">QueryType</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">TypeAlias</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">ForwardRef('CreateTable')</span> <span class="pre">|</span> <span class="pre">ForwardRef('CreateView')</span> <span class="pre">|</span> <span class="pre">ForwardRef('GetInfo')</span> <span class="pre">|</span> <span class="pre">ForwardRef('Summary')</span> <span class="pre">|</span> <span class="pre">ForwardRef('Ranking')</span> <span class="pre">|</span> <span class="pre">ForwardRef('Report')</span> <span class="pre">|</span> <span class="pre">ForwardRef('DB')</span></span><a class="headerlink" href="#libs.types.QueryMap.QueryType" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateTable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CreateTable</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateTable" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<p>テーブル作成</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateTable.MEMBER">
+<span class="sig-name descname"><span class="pre">MEMBER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'table/member.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateTable.MEMBER" title="Link to this definition">¶</a></dt>
+<dd><p>メンバー登録テーブル</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateTable.ALIAS">
+<span class="sig-name descname"><span class="pre">ALIAS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'table/alias.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateTable.ALIAS" title="Link to this definition">¶</a></dt>
+<dd><p>別名定義テーブル</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateTable.TEAM">
+<span class="sig-name descname"><span class="pre">TEAM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'table/team.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateTable.TEAM" title="Link to this definition">¶</a></dt>
+<dd><p>チーム定義テーブル</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateTable.RESULT">
+<span class="sig-name descname"><span class="pre">RESULT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'table/result.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateTable.RESULT" title="Link to this definition">¶</a></dt>
+<dd><p>データ取り込みテーブル</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateTable.REMARKS">
+<span class="sig-name descname"><span class="pre">REMARKS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'table/remarks.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateTable.REMARKS" title="Link to this definition">¶</a></dt>
+<dd><p>メモ格納テーブル</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateTable.WORDS">
+<span class="sig-name descname"><span class="pre">WORDS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'table/words.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateTable.WORDS" title="Link to this definition">¶</a></dt>
+<dd><p>レギュレーションワード登録テーブル</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateTable.RULE">
+<span class="sig-name descname"><span class="pre">RULE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'table/rule.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateTable.RULE" title="Link to this definition">¶</a></dt>
+<dd><p>ルールセット登録テーブル</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateTable.INDEX">
+<span class="sig-name descname"><span class="pre">INDEX</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'table/index.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateTable.INDEX" title="Link to this definition">¶</a></dt>
+<dd><p>INDEX作成</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateTable.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libs.types.QueryMap.CreateTable.__new__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateView">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CreateView</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateView" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<p>VIEW作成</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateView.INDIVIDUAL_RESULTS">
+<span class="sig-name descname"><span class="pre">INDIVIDUAL_RESULTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'view/individual_results.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateView.INDIVIDUAL_RESULTS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateView.GAME_RESULTS">
+<span class="sig-name descname"><span class="pre">GAME_RESULTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'view/game_results.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateView.GAME_RESULTS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateView.GAME_INFO">
+<span class="sig-name descname"><span class="pre">GAME_INFO</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'view/game_info.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateView.GAME_INFO" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateView.REGULATIONS">
+<span class="sig-name descname"><span class="pre">REGULATIONS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'view/regulations.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateView.REGULATIONS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateView.RECORD_DATA">
+<span class="sig-name descname"><span class="pre">RECORD_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'view/record_data.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateView.RECORD_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="libs.types.QueryMap.CreateView.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libs.types.QueryMap.CreateView.__new__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="libs.types.QueryMap.GetInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetInfo</span></span><a class="headerlink" href="#libs.types.QueryMap.GetInfo" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<p>情報取得</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.GetInfo.GAME">
+<span class="sig-name descname"><span class="pre">GAME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'game.info.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.GetInfo.GAME" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.GetInfo.RESULTS">
+<span class="sig-name descname"><span class="pre">RESULTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'results.info.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.GetInfo.RESULTS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.GetInfo.MEMBER">
+<span class="sig-name descname"><span class="pre">MEMBER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'member.info.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.GetInfo.MEMBER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.GetInfo.TEAM">
+<span class="sig-name descname"><span class="pre">TEAM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'team.info.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.GetInfo.TEAM" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.GetInfo.REMARKS">
+<span class="sig-name descname"><span class="pre">REMARKS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'remarks.info.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.GetInfo.REMARKS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.GetInfo.RECORD">
+<span class="sig-name descname"><span class="pre">RECORD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'record.info.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.GetInfo.RECORD" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.GetInfo.RANK">
+<span class="sig-name descname"><span class="pre">RANK</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'rank.info.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.GetInfo.RANK" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="libs.types.QueryMap.GetInfo.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libs.types.QueryMap.GetInfo.__new__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Summary">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Summary</span></span><a class="headerlink" href="#libs.types.QueryMap.Summary" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<p>サマリ集計</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Summary.GAMEDATA">
+<span class="sig-name descname"><span class="pre">GAMEDATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'summary/gamedata.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Summary.GAMEDATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Summary.DETAILS">
+<span class="sig-name descname"><span class="pre">DETAILS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'summary/details.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Summary.DETAILS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Summary.DETAILS2">
+<span class="sig-name descname"><span class="pre">DETAILS2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'summary/details2.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Summary.DETAILS2" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Summary.RESULTS">
+<span class="sig-name descname"><span class="pre">RESULTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'summary/results.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Summary.RESULTS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Summary.CONSECUTIVE">
+<span class="sig-name descname"><span class="pre">CONSECUTIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'summary/consecutive.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Summary.CONSECUTIVE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Summary.TOTAL">
+<span class="sig-name descname"><span class="pre">TOTAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'summary/total.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Summary.TOTAL" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Summary.VERSUS_MATRIX">
+<span class="sig-name descname"><span class="pre">VERSUS_MATRIX</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'summary/versus_matrix.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Summary.VERSUS_MATRIX" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Summary.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libs.types.QueryMap.Summary.__new__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Ranking">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Ranking</span></span><a class="headerlink" href="#libs.types.QueryMap.Ranking" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<p>ランキング集計</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Ranking.RESULTS">
+<span class="sig-name descname"><span class="pre">RESULTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ranking/results.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Ranking.RESULTS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Ranking.RATINGS">
+<span class="sig-name descname"><span class="pre">RATINGS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ranking/ratings.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Ranking.RATINGS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Ranking.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libs.types.QueryMap.Ranking.__new__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Report">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Report</span></span><a class="headerlink" href="#libs.types.QueryMap.Report" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<p>レポート集計</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Report.PERSONAL_DATA">
+<span class="sig-name descname"><span class="pre">PERSONAL_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'report/personal_data.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Report.PERSONAL_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Report.COUNT_DATA">
+<span class="sig-name descname"><span class="pre">COUNT_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'report/count_data.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Report.COUNT_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Report.GAME_STATISTICS">
+<span class="sig-name descname"><span class="pre">GAME_STATISTICS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'report/game_statistics.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Report.GAME_STATISTICS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Report.RESULTS_LIST">
+<span class="sig-name descname"><span class="pre">RESULTS_LIST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'report/results_list.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Report.RESULTS_LIST" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Report.WINNER">
+<span class="sig-name descname"><span class="pre">WINNER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'report/winner.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Report.WINNER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Report.MATRIX_TABLE">
+<span class="sig-name descname"><span class="pre">MATRIX_TABLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'report/matrix_table.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Report.MATRIX_TABLE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Report.COUNT_MOVING">
+<span class="sig-name descname"><span class="pre">COUNT_MOVING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'report/count_moving.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.Report.COUNT_MOVING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="libs.types.QueryMap.Report.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libs.types.QueryMap.Report.__new__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="libs.types.QueryMap.DB">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DB</span></span><a class="headerlink" href="#libs.types.QueryMap.DB" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<p>データベース操作</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.DB.RESULT_INSERT">
+<span class="sig-name descname"><span class="pre">RESULT_INSERT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'general/result_insert.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.DB.RESULT_INSERT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.DB.RESULT_UPDATE">
+<span class="sig-name descname"><span class="pre">RESULT_UPDATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'general/result_update.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.DB.RESULT_UPDATE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.DB.RESULT_DELETE">
+<span class="sig-name descname"><span class="pre">RESULT_DELETE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'general/result_delete.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.DB.RESULT_DELETE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.DB.REMARKS_SELECT">
+<span class="sig-name descname"><span class="pre">REMARKS_SELECT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'general/remarks_select.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.DB.REMARKS_SELECT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.DB.REMARKS_INSERT">
+<span class="sig-name descname"><span class="pre">REMARKS_INSERT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'general/remarks_insert.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.DB.REMARKS_INSERT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.DB.REMARKS_DELETE_ALL">
+<span class="sig-name descname"><span class="pre">REMARKS_DELETE_ALL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'general/remarks_delete_all.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.DB.REMARKS_DELETE_ALL" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.DB.REMARKS_DELETE_ONE">
+<span class="sig-name descname"><span class="pre">REMARKS_DELETE_ONE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'general/remarks_delete_one.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.DB.REMARKS_DELETE_ONE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.DB.REMARKS_DELETE_COMPAR">
+<span class="sig-name descname"><span class="pre">REMARKS_DELETE_COMPAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'general/remarks_delete_compar.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.DB.REMARKS_DELETE_COMPAR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.DB.WORDS_INSERT">
+<span class="sig-name descname"><span class="pre">WORDS_INSERT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'general/words_insert.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.DB.WORDS_INSERT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.DB.SELECT_ALL_RESULTS">
+<span class="sig-name descname"><span class="pre">SELECT_ALL_RESULTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'general/select_all_results.sql'</span></span><a class="headerlink" href="#libs.types.QueryMap.DB.SELECT_ALL_RESULTS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="libs.types.QueryMap.DB.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libs.types.QueryMap.DB.__new__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -794,6 +1206,33 @@
 
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="libs.types.StyleOptions.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sub_title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">codeblock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_comment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header_hidden</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rename_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">RenameType.NORMAL</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DataKind.GENERAL</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libs.types.StyleOptions.__init__" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>title</strong> (<em>str</em>)</p></li>
+<li><p><strong>key_title</strong> (<em>bool</em>)</p></li>
+<li><p><strong>sub_title</strong> (<em>bool</em>)</p></li>
+<li><p><strong>format_type</strong> (<em>Literal</em><em>[</em><em>'default'</em><em>, </em><em>'csv'</em><em>, </em><em>'txt'</em><em>]</em>)</p></li>
+<li><p><strong>base_name</strong> (<em>str</em>)</p></li>
+<li><p><strong>codeblock</strong> (<em>bool</em>)</p></li>
+<li><p><strong>show_index</strong> (<em>bool</em>)</p></li>
+<li><p><strong>use_comment</strong> (<em>bool</em>)</p></li>
+<li><p><strong>header_hidden</strong> (<em>bool</em>)</p></li>
+<li><p><strong>indent</strong> (<em>int</em>)</p></li>
+<li><p><strong>transpose</strong> (<em>bool</em>)</p></li>
+<li><p><strong>rename_type</strong> (<a class="reference internal" href="#libs.types.StyleOptions.RenameType" title="libs.types.StyleOptions.RenameType"><em>RenameType</em></a>)</p></li>
+<li><p><strong>data_kind</strong> (<a class="reference internal" href="#libs.types.StyleOptions.DataKind" title="libs.types.StyleOptions.DataKind"><em>DataKind</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="libs.types.StyleOptions.title">
 <span class="sig-name descname"><span class="pre">title</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#libs.types.StyleOptions.title" title="Link to this definition">¶</a></dt>
@@ -824,33 +1263,6 @@
 <dt class="sig sig-object py" id="libs.types.StyleOptions.format_type">
 <span class="sig-name descname"><span class="pre">format_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'default'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'csv'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'txt'</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'default'</span></span><a class="headerlink" href="#libs.types.StyleOptions.format_type" title="Link to this definition">¶</a></dt>
 <dd><p>出力フォーマット</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="libs.types.StyleOptions.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sub_title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">codeblock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_comment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header_hidden</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rename_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">RenameType.NORMAL</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DataKind.GENERAL</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#libs.types.StyleOptions.__init__" title="Link to this definition">¶</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>title</strong> (<em>str</em>)</p></li>
-<li><p><strong>key_title</strong> (<em>bool</em>)</p></li>
-<li><p><strong>sub_title</strong> (<em>bool</em>)</p></li>
-<li><p><strong>format_type</strong> (<em>Literal</em><em>[</em><em>'default'</em><em>, </em><em>'csv'</em><em>, </em><em>'txt'</em><em>]</em>)</p></li>
-<li><p><strong>base_name</strong> (<em>str</em>)</p></li>
-<li><p><strong>codeblock</strong> (<em>bool</em>)</p></li>
-<li><p><strong>show_index</strong> (<em>bool</em>)</p></li>
-<li><p><strong>use_comment</strong> (<em>bool</em>)</p></li>
-<li><p><strong>header_hidden</strong> (<em>bool</em>)</p></li>
-<li><p><strong>indent</strong> (<em>int</em>)</p></li>
-<li><p><strong>transpose</strong> (<em>bool</em>)</p></li>
-<li><p><strong>rename_type</strong> (<a class="reference internal" href="#libs.types.StyleOptions.RenameType" title="libs.types.StyleOptions.RenameType"><em>RenameType</em></a>)</p></li>
-<li><p><strong>data_kind</strong> (<a class="reference internal" href="#libs.types.StyleOptions.DataKind" title="libs.types.StyleOptions.DataKind"><em>DataKind</em></a>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1268,6 +1680,84 @@
     <ul>
 <li><a class="reference internal" href="#">libs.types module</a><ul>
 <li><a class="reference internal" href="#libs.types.MessageType"><code class="docutils literal notranslate"><span class="pre">MessageType</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap"><code class="docutils literal notranslate"><span class="pre">QueryMap</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.QueryType"><code class="docutils literal notranslate"><span class="pre">QueryMap.QueryType</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.MEMBER"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.MEMBER</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.ALIAS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.ALIAS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.TEAM"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.TEAM</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.RESULT"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.RESULT</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.REMARKS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.REMARKS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.WORDS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.WORDS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.RULE"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.RULE</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.INDEX"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.INDEX</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.__new__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView.INDIVIDUAL_RESULTS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView.INDIVIDUAL_RESULTS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView.GAME_RESULTS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView.GAME_RESULTS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView.GAME_INFO"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView.GAME_INFO</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView.REGULATIONS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView.REGULATIONS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView.RECORD_DATA"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView.RECORD_DATA</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.CreateView.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateView.__new__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.GAME"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.GAME</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.RESULTS"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.RESULTS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.MEMBER"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.MEMBER</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.TEAM"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.TEAM</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.REMARKS"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.REMARKS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.RECORD"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.RECORD</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.RANK"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.RANK</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.GetInfo.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.GetInfo.__new__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.GAMEDATA"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.GAMEDATA</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.DETAILS"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.DETAILS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.DETAILS2"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.DETAILS2</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.RESULTS"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.RESULTS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.CONSECUTIVE"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.CONSECUTIVE</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.TOTAL"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.TOTAL</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.VERSUS_MATRIX"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.VERSUS_MATRIX</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Summary.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.Summary.__new__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Ranking"><code class="docutils literal notranslate"><span class="pre">QueryMap.Ranking</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.Ranking.RESULTS"><code class="docutils literal notranslate"><span class="pre">QueryMap.Ranking.RESULTS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Ranking.RATINGS"><code class="docutils literal notranslate"><span class="pre">QueryMap.Ranking.RATINGS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Ranking.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.Ranking.__new__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.PERSONAL_DATA"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.PERSONAL_DATA</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.COUNT_DATA"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.COUNT_DATA</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.GAME_STATISTICS"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.GAME_STATISTICS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.RESULTS_LIST"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.RESULTS_LIST</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.WINNER"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.WINNER</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.MATRIX_TABLE"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.MATRIX_TABLE</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.COUNT_MOVING"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.COUNT_MOVING</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Report.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.Report.__new__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.RESULT_INSERT"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.RESULT_INSERT</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.RESULT_UPDATE"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.RESULT_UPDATE</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.RESULT_DELETE"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.RESULT_DELETE</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.REMARKS_SELECT"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.REMARKS_SELECT</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.REMARKS_INSERT"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.REMARKS_INSERT</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.REMARKS_DELETE_ALL"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.REMARKS_DELETE_ALL</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.REMARKS_DELETE_ONE"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.REMARKS_DELETE_ONE</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.REMARKS_DELETE_COMPAR"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.REMARKS_DELETE_COMPAR</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.WORDS_INSERT"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.WORDS_INSERT</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.SELECT_ALL_RESULTS"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.SELECT_ALL_RESULTS</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.DB.__new__"><code class="docutils literal notranslate"><span class="pre">QueryMap.DB.__new__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li><a class="reference internal" href="#libs.types.MessageStatus"><code class="docutils literal notranslate"><span class="pre">MessageStatus</span></code></a><ul>
 <li><a class="reference internal" href="#libs.types.MessageStatus.APPEND"><code class="docutils literal notranslate"><span class="pre">MessageStatus.APPEND</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.MessageStatus.CHANGED"><code class="docutils literal notranslate"><span class="pre">MessageStatus.CHANGED</span></code></a></li>
@@ -1347,11 +1837,11 @@
 <li><a class="reference internal" href="#libs.types.StyleOptions.DataKind.REMARKS_OTHER"><code class="docutils literal notranslate"><span class="pre">StyleOptions.DataKind.REMARKS_OTHER</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#libs.types.StyleOptions.__init__"><code class="docutils literal notranslate"><span class="pre">StyleOptions.__init__()</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.title"><code class="docutils literal notranslate"><span class="pre">StyleOptions.title</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.key_title"><code class="docutils literal notranslate"><span class="pre">StyleOptions.key_title</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.sub_title"><code class="docutils literal notranslate"><span class="pre">StyleOptions.sub_title</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.format_type"><code class="docutils literal notranslate"><span class="pre">StyleOptions.format_type</span></code></a></li>
-<li><a class="reference internal" href="#libs.types.StyleOptions.__init__"><code class="docutils literal notranslate"><span class="pre">StyleOptions.__init__()</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.base_name"><code class="docutils literal notranslate"><span class="pre">StyleOptions.base_name</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.codeblock"><code class="docutils literal notranslate"><span class="pre">StyleOptions.codeblock</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.StyleOptions.show_index"><code class="docutils literal notranslate"><span class="pre">StyleOptions.show_index</span></code></a></li>
@@ -1521,8 +2011,8 @@
       </ul>
     </div>  
     <div class="footer">
-      Release Version: 0.21.1.
-      Last updated on 2026-12-15.
+      Release Version: 0.22.0.
+      Last updated on 2026-12-18.
     </div>
 
   </body>
