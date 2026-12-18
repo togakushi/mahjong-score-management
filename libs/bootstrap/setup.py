@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Union
 
 import libs.global_value as g
+from libs.types import QueryMap
 from libs.utils import dbutil
 
 if TYPE_CHECKING:
@@ -48,13 +49,13 @@ def resultdb(database_file: Union[str, Path]) -> None:
     resultdb.execute("drop table if exists words;")
 
     table_list = {
-        "member": "CREATE_TABLE_MEMBER",  # メンバー登録テーブル
-        "alias": "CREATE_TABLE_ALIAS",  # 別名定義テーブル
-        "team": "CREATE_TABLE_TEAM",  # チーム定義テーブル
-        "result": "CREATE_TABLE_RESULT",  # データ取り込みテーブル
-        "remarks": "CREATE_TABLE_REMARKS",  # メモ格納テーブル
-        "words": "CREATE_TABLE_WORDS",  # レギュレーションワード登録テーブル
-        "rule": "CREATE_TABLE_RULE",  # ルールセット登録テーブル
+        "member": QueryMap.CreateTable.MEMBER,
+        "alias": QueryMap.CreateTable.ALIAS,
+        "team": QueryMap.CreateTable.TEAM,
+        "result": QueryMap.CreateTable.RESULT,
+        "remarks": QueryMap.CreateTable.REMARKS,
+        "words": QueryMap.CreateTable.WORDS,
+        "rule": QueryMap.CreateTable.RULE,
     }
     for table_name, keyword in table_list.items():
         # テーブル作成
@@ -87,14 +88,14 @@ def resultdb(database_file: Union[str, Path]) -> None:
     rows = resultdb.execute("select name from sqlite_master where type = 'view';")
     for row in rows.fetchall():
         resultdb.execute(f"drop view if exists '{row['name']}';")
-    resultdb.execute(dbutil.query("CREATE_VIEW_INDIVIDUAL_RESULTS").replace("<time_adjust>", str(g.cfg.setting.time_adjust)))
-    resultdb.execute(dbutil.query("CREATE_VIEW_GAME_RESULTS").replace("<time_adjust>", str(g.cfg.setting.time_adjust)))
-    resultdb.execute(dbutil.query("CREATE_VIEW_GAME_INFO"))
-    resultdb.execute(dbutil.query("CREATE_VIEW_REGULATIONS"))
-    resultdb.execute(dbutil.query("CREATE_VIEW_RECORD_DATA"))
+    resultdb.execute(dbutil.query(QueryMap.CreateView.INDIVIDUAL_RESULTS))
+    resultdb.execute(dbutil.query(QueryMap.CreateView.GAME_RESULTS))
+    resultdb.execute(dbutil.query(QueryMap.CreateView.GAME_INFO))
+    resultdb.execute(dbutil.query(QueryMap.CreateView.REGULATIONS))
+    resultdb.execute(dbutil.query(QueryMap.CreateView.RECORD_DATA))
 
     # INDEX
-    resultdb.execute(dbutil.query("CREATE_INDEX"))
+    resultdb.execute(dbutil.query(QueryMap.CreateTable.INDEX))
 
     # ゲスト設定チェック
     ret = resultdb.execute("select * from member where id=0;")
@@ -187,17 +188,17 @@ def regulations(database_file: Union[str, Path]) -> None:
                     words_list = {x.strip() for x in v.split(",")}
                     for word in words_list:
                         params = {"word": word, "type": 0, "ex_point": None, "rule_version": rule}
-                        resultdb.execute(dbutil.query("WORDS_INSERT"), params)
+                        resultdb.execute(dbutil.query(QueryMap.DB.WORDS_INSERT), params)
                     logging.debug("regulations table(type0): %s", words_list)
                 case "word_list":
                     words_list = {x.strip() for x in v.split(",")}
                     for word in words_list:
                         params = {"word": word, "type": 1, "ex_point": None, "rule_version": rule}
-                        resultdb.execute(dbutil.query("WORDS_INSERT"), params)
+                        resultdb.execute(dbutil.query(QueryMap.DB.WORDS_INSERT), params)
                     logging.debug("regulations table(type1): %s", words_list)
                 case _:
                     params = {"word": k.strip(), "type": regulation_type, "ex_point": int(v), "rule_version": rule}
-                    resultdb.execute(dbutil.query("WORDS_INSERT"), params)
+                    resultdb.execute(dbutil.query(QueryMap.DB.WORDS_INSERT), params)
                     logging.debug("regulations table(type%s): %s, %s", regulation_type, params["word"], params["ex_point"])
 
     resultdb = dbutil.connection(database_file)

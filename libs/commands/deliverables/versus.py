@@ -10,7 +10,7 @@ import pandas as pd
 import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.functions import message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import converter, dictutil, textutil
 
 if TYPE_CHECKING:
@@ -33,8 +33,8 @@ def aggregation(m: "MessageParserProtocol") -> None:
     # データ収集
     data: "MessageType"
     game_info = GameInfo()
-    df_vs = g.params.read_data("SUMMARY_VERSUS_MATRIX", False)
-    df_game = g.params.read_data("SUMMARY_DETAILS", False).fillna(value="")
+    df_vs = g.params.read_data(QueryMap.Summary.VERSUS_MATRIX, False)
+    df_game = g.params.read_data(QueryMap.Summary.DETAILS, False).fillna(value="")
     df_data = pd.DataFrame(columns=df_game.columns)  # ファイル出力用
 
     my_name = textutil.name_replace(g.params.player_name, add_mark=True)

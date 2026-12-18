@@ -13,7 +13,7 @@ import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.domain.stats import StatsInfo
 from libs.functions import badge, message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import converter, dictutil, textutil
 
 if TYPE_CHECKING:
@@ -132,7 +132,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
         m.set_message(balance_data.rstrip(), StyleOptions(title="平均収支", indent=1))
 
     # レギュレーション
-    remarks_df = g.params.read_data("REMARKS_INFO")
+    remarks_df = g.params.read_data(QueryMap.GetInfo.REMARKS)
     count_df = remarks_df.groupby("matter").agg(matter_count=("matter", "count"), ex_total=("ex_point", "sum"), type=("type", "max"))
     count_df["matter"] = count_df.index
 
@@ -204,9 +204,9 @@ def stats_list(m: "MessageParserProtocol") -> None:
         return
 
     stats_df = pd.DataFrame()
-    result_df = g.params.read_data("RESULTS_INFO")
-    record_df = g.params.read_data("RECORD_INFO")
-    rank_df = g.params.read_data("RANK_INFO")
+    result_df = g.params.read_data(QueryMap.GetInfo.RESULTS)
+    record_df = g.params.read_data(QueryMap.GetInfo.RECORD)
+    rank_df = g.params.read_data(QueryMap.GetInfo.RANK)
 
     if g.params.anonymous:
         g.params.player_list = list(g.params.mapping_dict.values())
@@ -380,7 +380,7 @@ def results_simple() -> pd.DataFrame:
     """
     target_player = textutil.name_replace(g.params.target_player[0], add_mark=True)
 
-    df = g.params.read_data("SUMMARY_DETAILS").fillna(value="")
+    df = g.params.read_data(QueryMap.Summary.DETAILS).fillna(value="")
     target_player = g.params.mapping_dict.get(target_player, target_player)
 
     df_data = df.query("name == @target_player")
@@ -407,7 +407,7 @@ def results_details() -> pd.DataFrame:
     target_player = textutil.name_replace(g.params.target_player[0], add_mark=True)
     mapping_dict = g.params.mapping_dict
 
-    df = g.params.read_data("SUMMARY_DETAILS2").fillna(value="")
+    df = g.params.read_data(QueryMap.Summary.DETAILS2).fillna(value="")
     if g.params.anonymous:
         name_list: list[str] = []
         name_list.extend(df["p1_name"].unique().tolist())
@@ -485,7 +485,7 @@ def versus_data() -> str:
         str: 出力メッセージ
 
     """
-    df = g.params.read_data("SUMMARY_VERSUS_MATRIX")
+    df = g.params.read_data(QueryMap.Summary.VERSUS_MATRIX)
     mapping_dict = g.params.mapping_dict
 
     if df.empty:

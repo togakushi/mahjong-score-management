@@ -13,7 +13,7 @@ from libs.domain import modify
 from libs.domain.datamodels import SettingAttrs
 from libs.domain.section import BaseSection
 from libs.functions import validator
-from libs.types import CommandType, StyleOptions
+from libs.types import CommandType, QueryMap, StyleOptions
 from libs.utils import dbutil, textutil
 
 if TYPE_CHECKING:
@@ -131,7 +131,7 @@ class TeamConfig(BaseSection, SettingAttrs):
             list[TeamDataDict]: チーム情報
 
         """
-        ret = g.params.read_data("TEAM_INFO").to_dict(orient="records")
+        ret = g.params.read_data(QueryMap.GetInfo.TEAM).to_dict(orient="records")
         for row in ret:
             row.update(members=str(row["members"]).split(","))
 

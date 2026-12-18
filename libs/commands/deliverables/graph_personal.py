@@ -15,7 +15,7 @@ from plotly.subplots import make_subplots  # type: ignore
 import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.functions import message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import graphutil, textutil
 from libs.utils.timekit import ExtendedDatetime as ExtDt
 
@@ -43,7 +43,7 @@ def plot(m: "MessageParserProtocol") -> None:
 
     # データ収集
     game_info = GameInfo()
-    df = g.params.read_data("SUMMARY_GAMEDATA")
+    df = g.params.read_data(QueryMap.Summary.GAMEDATA)
 
     if df.empty:
         m.set_headline(message.header(game_info, m), StyleOptions(title=title_text))
@@ -133,7 +133,7 @@ def statistics_plot(m: "MessageParserProtocol") -> None:
 
     # データ収集
     game_info = GameInfo()
-    df = g.params.read_data("SUMMARY_DETAILS")
+    df = g.params.read_data(QueryMap.Summary.DETAILS)
 
     if df.empty:
         m.set_headline(message.random_reply(m, "no_hits"), StyleOptions())

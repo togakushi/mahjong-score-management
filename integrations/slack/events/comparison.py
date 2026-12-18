@@ -31,20 +31,25 @@ def main(m: "MessageParserProtocol") -> None:
     g.adapter = cast("ServiceAdapter", g.adapter)
 
     if g.cfg.main_parser.has_section(m.status.source):
-        g.adapter.conf.search_channel = lookup.get_config_value(
+        search_channel_config = lookup.get_config_value(
             config_file=g.cfg.config_file,
             section=m.status.source,
             name="search_channel",
             val_type=str,
-            fallback=g.adapter.conf.search_channel,
+            fallback=cast(str, g.adapter.conf.search_channel),
         )
-        g.adapter.conf.search_after = lookup.get_config_value(
+        if search_channel_config is not None:
+            g.adapter.conf.search_channel = [search_channel_config]
+
+        search_after_config = lookup.get_config_value(
             config_file=g.cfg.config_file,
             section=m.status.source,
             name="search_after",
             val_type=int,
             fallback=g.adapter.conf.search_after,
         )
+        if search_after_config is not None:
+            g.adapter.conf.search_after = search_after_config
 
     results = ComparisonResults(search_after=-g.adapter.conf.search_after)
 

@@ -8,35 +8,38 @@ from typing import Any
 import pytest
 
 from libs.domain.placeholder import PlaceholderBuilder
+from libs.types import QueryMap
 
-sql_tables: list[str] = [
+sql_tables: list[QueryMap.QueryType] = [
     # 情報取得
-    "GAME_INFO",
-    "RESULTS_INFO",
-    "MEMBER_INFO",
-    "TEAM_INFO",
-    "REMARKS_INFO",
-    "RECORD_INFO",
+    QueryMap.GetInfo.GAME,
+    QueryMap.GetInfo.RESULTS,
+    QueryMap.GetInfo.MEMBER,
+    QueryMap.GetInfo.TEAM,
+    QueryMap.GetInfo.REMARKS,
+    QueryMap.GetInfo.RECORD,
+    QueryMap.GetInfo.RANK,
     # 集計
-    "SUMMARY_GAMEDATA",
-    "SUMMARY_DETAILS",
-    "SUMMARY_DETAILS2",
-    "SUMMARY_RESULTS",
-    "SUMMARY_CONSECUTIVE",
-    "SUMMARY_TOTAL",
-    "SUMMARY_VERSUS_MATRIX",
-    "RANKING_RESULTS",
-    "RANKING_RATINGS",
-    "REPORT_PERSONAL_DATA",
-    "REPORT_COUNT_DATA",
-    "REPORT_GAME_STATISTICS",
-    "REPORT_RESULTS_LIST",
-    "REPORT_WINNER",
-    "REPORT_MATRIX_TABLE",
-    "REPORT_COUNT_MOVING",
+    QueryMap.Summary.GAMEDATA,
+    QueryMap.Summary.DETAILS,
+    QueryMap.Summary.DETAILS2,
+    QueryMap.Summary.RESULTS,
+    QueryMap.Summary.CONSECUTIVE,
+    QueryMap.Summary.TOTAL,
+    QueryMap.Summary.VERSUS_MATRIX,
+    QueryMap.Ranking.RESULTS,
+    QueryMap.Ranking.RATINGS,
+    QueryMap.Report.PERSONAL_DATA,
+    QueryMap.Report.COUNT_DATA,
+    QueryMap.Report.GAME_STATISTICS,
+    QueryMap.Report.RESULTS_LIST,
+    QueryMap.Report.WINNER,
+    QueryMap.Report.MATRIX_TABLE,
+    QueryMap.Report.COUNT_MOVING,
     # その他
-    "SELECT_ALL_RESULTS",
+    QueryMap.DB.SELECT_ALL_RESULTS,
 ]
+
 params_tables = {
     "guest_off": {"guest_skip": True},
     "guest_on": {"guest_skip": False},
@@ -80,13 +83,13 @@ params_tables = {
     # "": {"": ""},
 }
 
-query_list = [pytest.param(name, id=name) for name in sql_tables]
+query_list = [pytest.param(sql, id=sql.name) for sql in sql_tables]
 param_list = [pytest.param(name, flags, id=name) for name, flags in params_tables.items()]
 
 
 @pytest.mark.parametrize("param_name, flags", param_list)
 @pytest.mark.parametrize("query_name", query_list)
-def test_syntax_check(query_name: str, param_name: str, flags: dict[str, Any]) -> None:
+def test_syntax_check(query_name: QueryMap.QueryType, param_name: str, flags: dict[str, Any]) -> None:
     """
     SQL定義が各条件で読み出し可能であることを検証する。
 
@@ -94,7 +97,7 @@ def test_syntax_check(query_name: str, param_name: str, flags: dict[str, Any]) -
     構文崩れを検出する。
 
     Args:
-        query_name (str): 実行対象のSQLテンプレート名。
+        query_name (QueryMap.QueryType): 実行対象のSQLテンプレート。
         param_name (str): 適用するパラメータパターン名。
         flags (dict[str, Any]): プレースホルダへ反映する条件フラグ。
 

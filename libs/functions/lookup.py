@@ -7,11 +7,11 @@ import tomllib
 from configparser import ConfigParser
 from contextlib import closing
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Optional, Union, cast
+from typing import TYPE_CHECKING, Any, Union, cast, overload
 
 import libs.global_value as g
 from libs.domain.score import GameResult
-from libs.types import ChannelType
+from libs.types import ChannelType, QueryMap
 from libs.utils import dbutil
 from libs.utils.timekit import ExtendedDatetime as ExtDt
 
@@ -62,7 +62,7 @@ def search_db_remarks(first_ts: float) -> list["RemarkDict"]:
     with closing(dbutil.connection(g.cfg.setting.database_file)) as cur:
         # 記録済みメモ内容
         rows = cur.execute(
-            dbutil.query("REMARKS_SELECT"),
+            dbutil.query(QueryMap.DB.REMARKS_SELECT),
             (str(first_ts), f"{g.adapter.interface_type}_%"),
         )
         for row in rows.fetchall():
@@ -79,13 +79,63 @@ def search_db_remarks(first_ts: float) -> list["RemarkDict"]:
     return data
 
 
+@overload
+def get_config_value(
+    config_file: "Path",
+    section: str,
+    name: str,
+    val_type: type[bool],
+    fallback: bool | None = None,
+) -> bool | None: ...
+
+
+@overload
+def get_config_value(
+    config_file: "Path",
+    section: str,
+    name: str,
+    val_type: type[int],
+    fallback: int | None = None,
+) -> int | None: ...
+
+
+@overload
+def get_config_value(
+    config_file: "Path",
+    section: str,
+    name: str,
+    val_type: type[float],
+    fallback: float | None = None,
+) -> float | None: ...
+
+
+@overload
+def get_config_value(
+    config_file: "Path",
+    section: str,
+    name: str,
+    val_type: type[str],
+    fallback: str | None = None,
+) -> str | None: ...
+
+
+@overload
+def get_config_value(
+    config_file: "Path",
+    section: str,
+    name: str,
+    val_type: type[list[Any]],
+    fallback: list[Any] | None = None,
+) -> list[Any] | None: ...
+
+
 def get_config_value(
     config_file: "Path",
     section: str,
     name: str,
     val_type: type,
-    fallback: Union[bool, int, float, str, list[Any], None] = None,
-) -> Any:
+    fallback: bool | int | float | str | list[Any] | None = None,
+) -> int | float | bool | str | list[Any] | None:
     """
     設定値取得
 
@@ -97,14 +147,13 @@ def get_config_value(
         fallback (Union[bool, int, float, str, list[Any]], optional): 項目が見つからない場合に返す値。 Defaults to None
 
     Returns:
-        Any: 取得した値
-            - 実際に返す型: Union[int, float, bool, str, list[Any], None]
+        Union[int, float, bool, str, list[Any], None]: 取得した値
 
     Raises:
         TypeError: val_type が bool, int, float, str, list 以外の場合
 
     """
-    value: Union[int, float, bool, str, list[Any], None] = fallback
+    value: int | float | bool | str | list[Any] | None = fallback
     parser = ConfigParser()
     parser.read(config_file, encoding="utf-8")
 
@@ -137,7 +186,7 @@ def resolve_separate_flag(m: "MessageParserProtocol") -> bool:
         bool: セパレート設定フラグ
 
     """
-    separate_flg: Optional[bool] = None
+    separate_flg: Union[int, float, bool, str, list[Any], None] = None
 
     # DM / HomeApp(slack) はセパレートしない
     if m.data.channel_type in {ChannelType.DIRECT_MESSAGE, ChannelType.HOME_APP}:
@@ -147,22 +196,22 @@ def resolve_separate_flag(m: "MessageParserProtocol") -> bool:
         # チャンネル個別ファイル内設定
         if channel_config := g.cfg.main_parser[m.status.source].get("channel_config"):
             separate_flg = get_config_value(config_file=Path(channel_config), section="setting", name="separate", val_type=bool)
-            if separate_flg is not None:
+            if isinstance(separate_flg, bool):
                 return separate_flg
         # チャンネル設定
         else:
             separate_flg = get_config_value(config_file=g.cfg.config_file, section=m.status.source, name="separate", val_type=bool)
-            if separate_flg is not None:
+            if isinstance(separate_flg, bool):
                 return separate_flg
 
     # サービス別設定
     separate_flg = get_config_value(config_file=g.cfg.config_file, section=g.adapter.interface_type, name="separate", val_type=bool)
-    if separate_flg is not None:
+    if isinstance(separate_flg, bool):
         return separate_flg
 
     # メイン設定
     separate_flg = get_config_value(config_file=g.cfg.config_file, section="setting", name="separate", val_type=bool)
-    if separate_flg is not None:
+    if isinstance(separate_flg, bool):
         return separate_flg
 
     return False

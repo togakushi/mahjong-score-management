@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any, cast
 
 import libs.global_value as g
 from libs.functions import lookup, message
-from libs.types import ActionStatus, MessageStatus, StyleOptions
+from libs.types import ActionStatus, MessageStatus, QueryMap, StyleOptions
 from libs.utils import dbutil, textutil
 from libs.utils.timekit import ExtendedDatetime as ExtDt
 
@@ -40,7 +40,7 @@ def db_insert(detection: "GameResult", m: "MessageParserProtocol") -> int:
         with closing(dbutil.connection(g.cfg.setting.database_file)) as cur:
             try:
                 cur.execute(
-                    dbutil.query("RESULT_INSERT"),
+                    dbutil.query(QueryMap.DB.RESULT_INSERT),
                     {
                         "playtime": ExtDt(float(detection.ts)).format(ExtDt.FMT.SQL),
                         "rpoint_sum": detection.rpoint_sum,
@@ -80,7 +80,7 @@ def db_update(detection: "GameResult", m: "MessageParserProtocol") -> int:
     if m.check_updatable:
         with closing(dbutil.connection(g.cfg.setting.database_file)) as cur:
             cur.execute(
-                dbutil.query("RESULT_UPDATE"),
+                dbutil.query(QueryMap.DB.RESULT_UPDATE),
                 {
                     "playtime": ExtDt(float(detection.ts)).format(ExtDt.FMT.SQL),
                     "rpoint_sum": detection.rpoint_sum,
@@ -111,13 +111,13 @@ def db_delete(m: "MessageParserProtocol") -> None:
     if m.check_updatable:
         with closing(dbutil.connection(g.cfg.setting.database_file)) as cur:
             # ゲーム結果の削除
-            cur.execute(dbutil.query("RESULT_DELETE"), (m.data.event_ts,))
+            cur.execute(dbutil.query(QueryMap.DB.RESULT_DELETE), (m.data.event_ts,))
             if delete_result := cur.execute("select changes();").fetchone()[0]:
                 m.status.target_ts.append(m.data.event_ts)
                 logging.info("result: ts=%s, count=%s", m.data.event_ts, delete_result)
             # メモの削除
             if remark_list := cur.execute("select event_ts from remarks where thread_ts=?", (m.data.event_ts,)).fetchall():
-                cur.execute(dbutil.query("REMARKS_DELETE_ALL"), (m.data.event_ts,))
+                cur.execute(dbutil.query(QueryMap.DB.REMARKS_DELETE_ALL), (m.data.event_ts,))
                 if delete_remark := cur.execute("select changes();").fetchone()[0]:
                     m.status.target_ts.extend([str(x.get("event_ts")) for x in list(map(dict, remark_list))])
                     logging.info("remark: ts=%s, count=%s", m.data.event_ts, delete_remark)
@@ -179,7 +179,7 @@ def remarks_append(m: "MessageParserProtocol", remarks: list["RemarkDict"]) -> N
                 row = cur.execute("select * from result where ts=:thread_ts", para).fetchone()
                 if row:
                     if para["name"] in [v for k, v in dict(row).items() if str(k).endswith("_name")]:
-                        cur.execute(dbutil.query("REMARKS_INSERT"), para)
+                        cur.execute(dbutil.query(QueryMap.DB.REMARKS_INSERT), para)
                         m.status.target_ts.append(para["event_ts"])
                         if not m.data.channel_id:
                             m.data.channel_id = para["source"].replace(f"{g.adapter.interface_type}_", "")
@@ -207,7 +207,7 @@ def remarks_delete(m: "MessageParserProtocol") -> None:
     """
     if m.check_updatable:
         with closing(dbutil.connection(g.cfg.setting.database_file)) as cur:
-            cur.execute(dbutil.query("REMARKS_DELETE_ONE"), (m.data.event_ts,))
+            cur.execute(dbutil.query(QueryMap.DB.REMARKS_DELETE_ONE), (m.data.event_ts,))
             cur.commit()
             if count := cur.execute("select changes();").fetchone()[0]:
                 m.status.target_ts.append(m.data.event_ts)
@@ -227,7 +227,7 @@ def remarks_delete_compar(m: "MessageParserProtocol", para: "RemarkDict") -> Non
 
     """
     with closing(dbutil.connection(g.cfg.setting.database_file)) as cur:
-        cur.execute(dbutil.query("REMARKS_DELETE_COMPAR"), para)
+        cur.execute(dbutil.query(QueryMap.DB.REMARKS_DELETE_COMPAR), para)
         cur.commit()
 
         left = cur.execute("select count() from remarks where event_ts=:event_ts;", para).fetchone()[0]

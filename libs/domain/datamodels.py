@@ -12,6 +12,7 @@ import pandas as pd
 import libs.global_value as g
 from libs.domain.stats import StatsInfo
 from libs.functions import lookup
+from libs.types import QueryMap
 from libs.utils.timekit import ExtendedDatetime as ExtDt
 
 if TYPE_CHECKING:
@@ -103,7 +104,7 @@ class GameInfo:
         self.rule_version = g.params.rule_version
         self.starttime = g.params.starttime
         self.endtime = g.params.endtime
-        df = g.params.read_data("GAME_INFO")
+        df = g.params.read_data(QueryMap.GetInfo.GAME)
         if df.empty:
             self.count = 0
             self.first_game = ExtDt()

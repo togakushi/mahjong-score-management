@@ -8,6 +8,7 @@ from contextlib import closing
 import libs.global_value as g
 from libs.domain import modify
 from libs.domain.score import GameResult
+from libs.types import QueryMap
 from libs.utils import dbutil, dictutil
 
 
@@ -48,7 +49,7 @@ def main() -> None:
             for row in rows:
                 dictutil.merge_dicts(dict(row), g.cfg.rule.to_dict(rule_version))
                 result = GameResult(**dictutil.merge_dicts(dict(row), g.cfg.rule.to_dict(rule_version)))
-                cur.execute(dbutil.query("RESULT_UPDATE"), result.to_dict())
+                cur.execute(dbutil.query(QueryMap.DB.RESULT_UPDATE), result.to_dict())
                 count += 1
             logging.info("recalculated: %s", count)
 

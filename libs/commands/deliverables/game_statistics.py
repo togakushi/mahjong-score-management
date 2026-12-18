@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.functions import adjusting, message
-from libs.types import MessageType, StyleOptions
+from libs.types import MessageType, QueryMap, StyleOptions
 from libs.utils import converter
 
 if TYPE_CHECKING:
@@ -36,7 +36,7 @@ def plot(m: "MessageParserProtocol") -> None:
 
     # データ収集
     game_info = GameInfo()
-    df = g.params.read_data("REPORT_GAME_STATISTICS")
+    df = g.params.read_data(QueryMap.Report.GAME_STATISTICS)
     m.set_headline(message.header(game_info, m, "", 1), StyleOptions(title=title))
 
     if df.empty:

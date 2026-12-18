@@ -6,13 +6,14 @@ import logging
 from typing import TYPE_CHECKING, Literal, Optional, TypedDict, cast
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 import plotly.express as px  # type: ignore
 
 import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.functions import message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import graphutil, textutil
 from libs.utils.timekit import Format
 
@@ -160,7 +161,7 @@ def _data_collection() -> tuple[pd.DataFrame, pd.DataFrame]:
 
     target_data = pd.DataFrame()
 
-    df = g.params.read_data("SUMMARY_GAMEDATA")
+    df = g.params.read_data(QueryMap.Summary.GAMEDATA)
     if df.empty:
         return (target_data, df)
 
@@ -237,7 +238,7 @@ def _graph_generation(graph_params: GraphParams) -> "Path":
         # X軸修正
         xlocs, xlabs = plt.xticks()
         new_xlabs = [xlab.get_text().replace("−", "▲") for xlab in xlabs]
-        plt.xticks(list(xlocs[1:-1]), new_xlabs[1:-1])
+        plt.xticks(np.asarray(xlocs[1:-1]).tolist(), new_xlabs[1:-1])
 
         logging.debug("plot data:\n%s", tmpdf)
     else:
@@ -265,7 +266,7 @@ def _graph_generation(graph_params: GraphParams) -> "Path":
         # Y軸修正
         ylocs, ylabs = plt.yticks()
         new_ylabs = [ylab.get_text().replace("−", "▲") for ylab in ylabs]
-        plt.yticks(list(ylocs[1:-1]), new_ylabs[1:-1])
+        plt.yticks(np.asarray(ylocs[1:-1]).tolist(), new_ylabs[1:-1])
         logging.debug("plot data:\n%s", df)
 
     # メモリ調整

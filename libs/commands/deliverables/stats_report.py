@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any, Hashable, Literal
 
 import matplotlib.font_manager as fm
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT, TA_RIGHT
@@ -22,7 +23,7 @@ from reportlab.platypus import Image, LongTable, PageBreak, Paragraph, SimpleDoc
 
 import libs.global_value as g
 from libs.functions import adjusting, lookup, message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import textutil
 
 if TYPE_CHECKING:
@@ -37,7 +38,7 @@ def get_game_results() -> list[list[str]]:
         list[list[str]]: 集計結果のリスト
 
     """
-    df = adjusting.add_units(g.params.read_data("REPORT_PERSONAL_DATA"), True)
+    df = adjusting.add_units(g.params.read_data(QueryMap.Report.PERSONAL_DATA), True)
     if df.empty:
         return []
 
@@ -66,7 +67,7 @@ def get_count_results(game_count: int) -> list[list[str]]:
 
     """
     g.params.interval = game_count
-    df = adjusting.add_units(g.params.read_data("REPORT_COUNT_DATA"), True)
+    df = adjusting.add_units(g.params.read_data(QueryMap.Report.COUNT_DATA), True)
     if df.empty:
         return []
 
@@ -95,7 +96,7 @@ def get_count_moving(game_count: int) -> list[dict[Hashable, Any]]:
 
     """
     g.params.interval = game_count
-    df = g.params.read_data("REPORT_COUNT_MOVING")
+    df = g.params.read_data(QueryMap.Report.COUNT_MOVING)
     results = df.to_dict(orient="records")
 
     logging.debug("return record: %s", len(results))
@@ -222,7 +223,7 @@ def graphing_total_points(df: pd.DataFrame, title: str, whole: bool = False) -> 
     plt.ylabel("ポイント", fontsize=14)
     ylocs, ylabs = plt.yticks()
     new_ylabs = [ylab.get_text().replace("−", "▲") for ylab in ylabs]
-    plt.yticks(list(ylocs[1:-1]), new_ylabs[1:-1])
+    plt.yticks(np.asarray(ylocs[1:-1]).tolist(), new_ylabs[1:-1])
 
     # X軸設定
     plt.xlabel("対戦数", fontsize=14)

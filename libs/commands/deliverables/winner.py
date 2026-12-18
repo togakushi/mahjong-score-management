@@ -10,7 +10,7 @@ import pandas as pd
 import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.functions import message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import graphutil, textutil
 
 if TYPE_CHECKING:
@@ -31,7 +31,7 @@ def plot(m: "MessageParserProtocol") -> None:
     # データ取得
     title: str = "成績上位者"
     game_info = GameInfo()
-    results_df = g.params.read_data("REPORT_WINNER")
+    results_df = g.params.read_data(QueryMap.Report.WINNER)
     m.set_headline(message.header(game_info, m), StyleOptions(title=title))
 
     if len(results_df) == 0:
