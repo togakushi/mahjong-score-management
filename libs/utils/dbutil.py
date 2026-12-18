@@ -81,12 +81,12 @@ def execute(query: str, params: Optional[dict[str, Any]] = None) -> list[dict[st
     return ret
 
 
-def query(keyword: QueryMap.QueryType) -> str:
+def query(keyword: QueryMap.Types) -> str:
     """
     SQLクエリを返す
 
     Args:
-        keyword (QueryMap.QueryType): SQL選択キーワード
+        keyword (QueryMap.Types): SQL選択キーワード
 
     Raises:
         ValueError: 未定義のキーワード

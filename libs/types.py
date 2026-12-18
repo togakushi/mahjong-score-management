@@ -29,7 +29,7 @@ MessageType: TypeAlias = Union[None, str, "Path", "pd.DataFrame"]
 class QueryMap:
     """SQLクエリマップ"""
 
-    QueryType: TypeAlias = Union[
+    Types: TypeAlias = Union[
         "CreateTable",
         "CreateView",
         "GetInfo",
