@@ -9,7 +9,7 @@ import pandas as pd
 import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.functions import message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import dictutil, textutil
 
 if TYPE_CHECKING:
@@ -41,8 +41,8 @@ def aggregation(m: "MessageParserProtocol") -> None:
         m.status.result = False
         return
 
-    results_info = g.params.read_data("RESULTS_INFO").query("id==0").drop(columns=["id", "seat"])
-    record_info = g.params.read_data("RECORD_INFO").query("id==0").drop(columns=["id", "seat"])
+    results_info = g.params.read_data(QueryMap.GetInfo.RESULTS).query("id==0").drop(columns=["id", "seat"])
+    record_info = g.params.read_data(QueryMap.GetInfo.RECORD).query("id==0").drop(columns=["id", "seat"])
 
     df = (
         results_info.merge(record_info, on="name", how="inner")

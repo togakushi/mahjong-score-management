@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.functions import adjusting, message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import converter
 
 if TYPE_CHECKING:
@@ -41,7 +41,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
         m.status.result = False
         return
 
-    df = g.params.read_data("SUMMARY_CONSECUTIVE")
+    df = g.params.read_data(QueryMap.Summary.CONSECUTIVE)
 
     if df.empty:
         game_info.count = 0

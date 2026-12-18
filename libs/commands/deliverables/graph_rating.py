@@ -11,7 +11,7 @@ import libs.global_value as g
 from libs.commands.deliverables.rating_calc import calculation_rating
 from libs.domain.datamodels import GameInfo
 from libs.functions import message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import graphutil, textutil
 from libs.utils.timekit import Format
 
@@ -53,7 +53,7 @@ def plot(m: "MessageParserProtocol") -> None:
 
     # 足切り
     df_count = (
-        g.params.read_data("SUMMARY_GAMEDATA", False)
+        g.params.read_data(QueryMap.Summary.GAMEDATA, False)
         .filter(
             items=["name", "count"],
         )

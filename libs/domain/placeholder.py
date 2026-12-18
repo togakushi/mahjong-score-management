@@ -14,7 +14,7 @@ import pandas as pd
 
 from libs.domain.datamodels import ParameterData
 from libs.functions import lookup
-from libs.types import ServiceType
+from libs.types import QueryMap, ServiceType
 from libs.utils import dbutil, textutil
 from libs.utils.timekit import ExtendedDatetime as ExtDt
 
@@ -445,12 +445,12 @@ class PlaceholderBuilder(ParameterData):
 
         return ret_dict
 
-    def read_data(self, keyword: str, anonymization: bool = True) -> pd.DataFrame:
+    def read_data(self, keyword: QueryMap.QueryType, anonymization: bool = True) -> pd.DataFrame:
         """
         データベースからデータを取得する
 
         Args:
-            keyword (str): SQL選択キーワード
+            keyword (QueryMap.QueryType): SQL選択キーワード
             anonymization (bool): 匿名化フラグを評価する
 
         Returns:

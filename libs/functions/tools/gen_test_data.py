@@ -15,6 +15,7 @@ import libs.global_value as g
 from libs.domain.score import GameResult
 from libs.functions import lookup
 from libs.functions.tools import score_simulator
+from libs.types import QueryMap
 from libs.utils import dbutil
 from libs.utils.timekit import ExtendedDatetime as ExtDt
 
@@ -91,7 +92,7 @@ def main(season_times: int = 1) -> None:
                         "playtime": ExtDt(dt).format(ExtDt.FMT.SQL),
                     }
                     param.update(cast(dict[str, Any], result.to_dict()))
-                    cur.execute(dbutil.query("RESULT_INSERT"), param)
+                    cur.execute(dbutil.query(QueryMap.DB.RESULT_INSERT), param)
 
                     output = f"{position[idx]}: "
                     output += result.to_text("detail")

@@ -6,6 +6,7 @@ import math
 from typing import cast
 
 import libs.global_value as g
+from libs.types import QueryMap
 
 
 def degree(game_count: int = 0) -> str:
@@ -131,7 +132,7 @@ def grade(name: str, detail: bool = True) -> str:
     grade_level: int = 0  # レベル(段位)
     g.params.player_name = name
 
-    result_df = g.params.read_data("SELECT_ALL_RESULTS")
+    result_df = g.params.read_data(QueryMap.DB.SELECT_ALL_RESULTS)
     addition_expression = g.cfg.badge.grade.table.get("addition_expression", "0")
     for row in result_df.itertuples(index=False):
         addition_point = math.ceil(

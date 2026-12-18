@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.functions import message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import converter, dictutil
 
 if TYPE_CHECKING:
@@ -29,8 +29,8 @@ def aggregation(m: "MessageParserProtocol") -> None:
     # データ収集
     data: "MessageType"
     game_info = GameInfo()
-    df_summary = g.params.read_data("SUMMARY_TOTAL")
-    df_remarks = g.params.read_data("REMARKS_INFO")
+    df_summary = g.params.read_data(QueryMap.Summary.TOTAL)
+    df_remarks = g.params.read_data(QueryMap.GetInfo.REMARKS)
 
     # 順位分布選択
     match g.params.mode:
@@ -174,7 +174,7 @@ def difference(m: "MessageParserProtocol") -> None:
     # データ収集
     data: "MessageType"
     game_info = GameInfo()
-    df_summary = g.params.read_data("SUMMARY_TOTAL")
+    df_summary = g.params.read_data(QueryMap.Summary.TOTAL)
 
     # 順位分布選択
     match g.params.mode:

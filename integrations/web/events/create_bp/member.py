@@ -10,7 +10,7 @@ from flask import Blueprint, abort, current_app, render_template, request
 import libs.global_value as g
 from libs.commands.registry import member, team
 from libs.functions import adjusting, lookup
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import dictutil
 
 if TYPE_CHECKING:
@@ -65,7 +65,7 @@ def member_bp(adapter: "ServiceAdapter") -> Blueprint:
 
             lookup.read_memberslist()
 
-        member_df = g.params.read_data("MEMBER_INFO")
+        member_df = g.params.read_data(QueryMap.GetInfo.MEMBER)
         if member_df.empty:
             data.update(member_table="<p>登録済みメンバーはいません。</p>")
         else:
@@ -78,7 +78,7 @@ def member_bp(adapter: "ServiceAdapter") -> Blueprint:
             )
             data.update(member_table=adapter.functions.to_styled_html(member_df.drop(columns=["id"]), padding))
 
-        team_df = g.params.read_data("TEAM_INFO")
+        team_df = g.params.read_data(QueryMap.GetInfo.TEAM)
         if team_df.empty:
             data.update(team_table="<p>登録済みチームはありません。</p>")
         else:

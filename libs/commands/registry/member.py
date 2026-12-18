@@ -12,7 +12,7 @@ from libs.domain import modify
 from libs.domain.datamodels import SettingAttrs
 from libs.domain.section import BaseSection
 from libs.functions import validator
-from libs.types import CommandType, StyleOptions
+from libs.types import CommandType, QueryMap, StyleOptions
 from libs.utils import dbutil, textutil
 
 if TYPE_CHECKING:
@@ -146,7 +146,7 @@ class MemberConfig(BaseSection, SettingAttrs):
             list[MemberDataDict]: メンバー情報
 
         """
-        ret = g.params.read_data("MEMBER_INFO").to_dict(orient="records")
+        ret = g.params.read_data(QueryMap.GetInfo.MEMBER).to_dict(orient="records")
         for row in ret:
             row.update(alias=str(row["alias"]).split(","))
 

@@ -9,7 +9,7 @@ import pandas as pd
 import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.functions import message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import textutil
 
 if TYPE_CHECKING:
@@ -63,7 +63,7 @@ def matrix_table() -> pd.DataFrame:
 
     """
     # データ収集
-    df = g.params.read_data("REPORT_MATRIX_TABLE", False).set_index("playtime")
+    df = g.params.read_data(QueryMap.Report.MATRIX_TABLE, False).set_index("playtime")
 
     # 結果に含まれるプレイヤーのリスト
     plist = sorted(list(set(df["p1_name"].tolist() + df["p2_name"].tolist() + df["p3_name"].tolist() + df["p4_name"].tolist())))

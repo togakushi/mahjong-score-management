@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any, Literal, Optional, Union, get_type_hints
 
 import pandas as pd
 
+from libs.types import QueryMap
 from libs.utils.timekit import ExtendedDatetime as ExtDt
 
 if TYPE_CHECKING:
@@ -346,9 +347,9 @@ class StatsInfo:
             params (PlaceholderBuilder): プレースホルダ
 
         """
-        self.result_df = params.read_data("RESULTS_INFO")
-        self.record_df = params.read_data("RECORD_INFO")
-        self.rank_df = params.read_data("RANK_INFO")
+        self.result_df = params.read_data(QueryMap.GetInfo.RESULTS)
+        self.record_df = params.read_data(QueryMap.GetInfo.RECORD)
+        self.rank_df = params.read_data(QueryMap.GetInfo.RANK)
 
         if self.result_df.empty or self.record_df.empty or self.rank_df.empty:
             return

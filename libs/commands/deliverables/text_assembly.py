@@ -9,7 +9,7 @@ from table2ascii import Alignment, PresetStyle, table2ascii
 
 import libs.global_value as g
 from libs.functions import adjusting, lookup
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import dictutil
 from libs.utils.timekit import ExtendedDatetime as ExtDt
 
@@ -30,7 +30,7 @@ def get_members_list(m: "MessageParserProtocol") -> str:
     """
     g.params = dictutil.placeholder(g.cfg.summary, m)
     g.params.rule_version = g.cfg.setting.default_rule
-    member_df = g.params.read_data("MEMBER_INFO")
+    member_df = g.params.read_data(QueryMap.GetInfo.MEMBER)
 
     if member_df.empty:
         output = "メンバーは登録されていません。"

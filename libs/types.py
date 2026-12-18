@@ -26,6 +26,106 @@ MessageType: TypeAlias = Union[None, str, "Path", "pd.DataFrame"]
 """
 
 
+class QueryMap:
+    """SQLクエリマップ"""
+
+    QueryType: TypeAlias = Union[
+        "CreateTable",
+        "CreateView",
+        "GetInfo",
+        "Summary",
+        "Ranking",
+        "Report",
+        "DB",
+    ]
+
+    class CreateTable(StrEnum):
+        """テーブル作成"""
+
+        MEMBER = "table/member.sql"
+        """メンバー登録テーブル"""
+        ALIAS = "table/alias.sql"
+        """別名定義テーブル"""
+        TEAM = "table/team.sql"
+        """チーム定義テーブル"""
+        RESULT = "table/result.sql"
+        """データ取り込みテーブル"""
+        REMARKS = "table/remarks.sql"
+        """メモ格納テーブル"""
+        WORDS = "table/words.sql"
+        """レギュレーションワード登録テーブル"""
+        RULE = "table/rule.sql"
+        """ルールセット登録テーブル"""
+        INDEX = "table/index.sql"
+        """INDEX作成"""
+
+    class CreateView(StrEnum):
+        """VIEW作成"""
+
+        INDIVIDUAL_RESULTS = "view/individual_results.sql"
+        GAME_RESULTS = "view/game_results.sql"
+        GAME_INFO = "view/game_info.sql"
+        REGULATIONS = "view/regulations.sql"
+        RECORD_DATA = "view/record_data.sql"
+
+    class GetInfo(StrEnum):
+        """情報取得"""
+
+        GAME = "game.info.sql"
+        RESULTS = "results.info.sql"
+        MEMBER = "member.info.sql"
+        TEAM = "team.info.sql"
+        REMARKS = "remarks.info.sql"
+        RECORD = "record.info.sql"
+        RANK = "rank.info.sql"
+
+    class Summary(StrEnum):
+        """サマリ集計"""
+
+        GAMEDATA = "summary/gamedata.sql"
+        DETAILS = "summary/details.sql"
+        DETAILS2 = "summary/details2.sql"
+        RESULTS = "summary/results.sql"  # ToDo: 未使用
+        CONSECUTIVE = "summary/consecutive.sql"
+        TOTAL = "summary/total.sql"
+        VERSUS_MATRIX = "summary/versus_matrix.sql"
+
+    class Ranking(StrEnum):
+        """ランキング集計"""
+
+        RESULTS = "ranking/results.sql"
+        RATINGS = "ranking/ratings.sql"
+
+    class Report(StrEnum):
+        """レポート集計"""
+
+        PERSONAL_DATA = "report/personal_data.sql"
+        COUNT_DATA = "report/count_data.sql"
+        GAME_STATISTICS = "report/game_statistics.sql"
+        RESULTS_LIST = "report/results_list.sql"  # ToDo: 未使用
+        WINNER = "report/winner.sql"
+        MATRIX_TABLE = "report/matrix_table.sql"
+        COUNT_MOVING = "report/count_moving.sql"
+
+    class DB(StrEnum):
+        """データベース操作"""
+
+        #
+        RESULT_INSERT = "general/result_insert.sql"
+        RESULT_UPDATE = "general/result_update.sql"
+        RESULT_DELETE = "general/result_delete.sql"
+        #
+        REMARKS_SELECT = "general/remarks_select.sql"
+        REMARKS_INSERT = "general/remarks_insert.sql"
+        REMARKS_DELETE_ALL = "general/remarks_delete_all.sql"
+        REMARKS_DELETE_ONE = "general/remarks_delete_one.sql"
+        REMARKS_DELETE_COMPAR = "general/remarks_delete_compar.sql"
+        #
+        WORDS_INSERT = "general/words_insert.sql"
+        #
+        SELECT_ALL_RESULTS = "general/select_all_results.sql"
+
+
 class MessageStatus(StrEnum):
     """メッセージステータス"""
 

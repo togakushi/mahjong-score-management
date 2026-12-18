@@ -10,7 +10,7 @@ import pandas as pd
 import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.functions import badge, message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import converter, dictutil, textutil
 
 if TYPE_CHECKING:
@@ -46,7 +46,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
         m.status.result = False
         return
 
-    df_results = g.params.read_data("RANKING_RESULTS", False).set_index("name")
+    df_results = g.params.read_data(QueryMap.Ranking.RESULTS, False).set_index("name")
     df_ratings = calculation_rating()
 
     # 最終的なレーティング
@@ -129,7 +129,7 @@ def calculation_rating() -> pd.DataFrame:
 
     """
     # データ収集
-    df_results = g.params.read_data("RANKING_RATINGS", False).set_index("playtime")
+    df_results = g.params.read_data(QueryMap.Ranking.RATINGS, False).set_index("playtime")
     rating_index = ["initial_rating"] + df_results.index.to_list()
 
     # 参加者列を先に一括で確保して断片化を防ぐ

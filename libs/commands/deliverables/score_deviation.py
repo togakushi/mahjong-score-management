@@ -10,7 +10,7 @@ import pandas as pd
 import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.functions import adjusting, message
-from libs.types import StyleOptions
+from libs.types import QueryMap, StyleOptions
 from libs.utils import converter, dictutil
 
 if TYPE_CHECKING:
@@ -33,7 +33,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
     data: "MessageType"
     rank_data: dict[str, list[float]] = {}
     game_info = GameInfo()
-    total_df = g.params.read_data("SUMMARY_DETAILS")
+    total_df = g.params.read_data(QueryMap.Summary.DETAILS)
 
     rank1_avg = total_df.query("rank == 1")["rpoint"].mean(skipna=False)
     rank2_avg = total_df.query("rank == 2")["rpoint"].mean(skipna=False)
