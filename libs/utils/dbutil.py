@@ -94,7 +94,7 @@ def query(keyword: QueryMap.Types) -> str:
         str: SQL文
 
     """
-    with open(keyword.path, "r", encoding="utf-8") as queryfile:
+    with open(g.cfg.script_dir / keyword.path, "r", encoding="utf-8") as queryfile:
         return queryfile.read().replace("<time_adjust>", str(g.cfg.setting.time_adjust)).strip()
 
 
