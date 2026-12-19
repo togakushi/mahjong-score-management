@@ -9,8 +9,6 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, Optional, TypeAlias, TypedDict, Union
 
 if TYPE_CHECKING:
-    from pathlib import Path
-
     import pandas as pd
 
     from integrations.protocols import MessageParserProtocol
