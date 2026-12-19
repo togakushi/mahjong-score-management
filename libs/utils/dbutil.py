@@ -5,7 +5,6 @@ libs/utils/dbutil.py
 import logging
 import sqlite3
 from contextlib import closing
-from importlib.resources import files
 from typing import TYPE_CHECKING, Any, Optional, Union
 
 import libs.global_value as g
@@ -95,7 +94,7 @@ def query(keyword: QueryMap.Types) -> str:
         str: SQL文
 
     """
-    with open(str(files("files.queries").joinpath(str(keyword))), "r", encoding="utf-8") as queryfile:
+    with open(keyword.path, "r", encoding="utf-8") as queryfile:
         return queryfile.read().replace("<time_adjust>", str(g.cfg.setting.time_adjust)).strip()
 
 

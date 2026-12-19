@@ -60,7 +60,7 @@ params_tables = {
     # "": {"": ""},
 }
 
-query_list = [pytest.param(sql, id=sql.name) for sql in sql_tables]
+query_list = [pytest.param(sql, id=sql.fullname) for sql in sql_tables]
 param_list = [pytest.param(name, flags, id=name) for name, flags in params_tables.items()]
 
 
