@@ -67,7 +67,7 @@ class AppConfig:
                 self.main_parser.add_section(x)
 
         # 基本設定
-        self.script_dir: Path = Path(sys.argv[0]).absolute().parent
+        self.script_dir: Path = self.script_exploration()
         """スクリプトが保存されているディレクトリパス"""
         self.config_dir: Path = self.config_file.absolute().parent
         """設定ファイルが保存されているディレクトリパス"""
@@ -283,3 +283,11 @@ class AppConfig:
         if section_name:
             return section_name
         return ""
+
+    def script_exploration(self) -> Path:
+        """メインスクリプトが保存される絶対パスを返す。"""
+        cur_dir = Path(sys.argv[0]).absolute().parent
+        for work_dir in cur_dir.parents:
+            if "app.py" in [x.name for x in work_dir.iterdir()]:
+                return work_dir
+        return cur_dir
