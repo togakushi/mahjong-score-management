@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="_static/classic.css?v=67a6116b" />
     <link rel="stylesheet" type="text/css" href="_static/pydoctheme.css?v=eb97cc3c" />
     
-    <script src="_static/documentation_options.js?v=9f9b922e"></script>
+    <script src="_static/documentation_options.js?v=fb54426a"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     
@@ -65,8 +65,16 @@
     <ul>
 <li><a class="reference internal" href="#">libs.types module</a><ul>
 <li><a class="reference internal" href="#libs.types.MessageType"><code class="docutils literal notranslate"><span class="pre">MessageType</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.MappingMixin"><code class="docutils literal notranslate"><span class="pre">MappingMixin</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.MappingMixin.name"><code class="docutils literal notranslate"><span class="pre">MappingMixin.name</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.MappingMixin.value"><code class="docutils literal notranslate"><span class="pre">MappingMixin.value</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.MappingMixin.fullname"><code class="docutils literal notranslate"><span class="pre">MappingMixin.fullname</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.MappingMixin.path"><code class="docutils literal notranslate"><span class="pre">MappingMixin.path</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#libs.types.QueryMap"><code class="docutils literal notranslate"><span class="pre">QueryMap</span></code></a><ul>
-<li><a class="reference internal" href="#libs.types.QueryMap.QueryType"><code class="docutils literal notranslate"><span class="pre">QueryMap.QueryType</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Types"><code class="docutils literal notranslate"><span class="pre">QueryMap.Types</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.base_path"><code class="docutils literal notranslate"><span class="pre">QueryMap.base_path</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.QueryMap.CreateTable"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable</span></code></a><ul>
 <li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.MEMBER"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.MEMBER</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.ALIAS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.ALIAS</span></code></a></li>
@@ -417,19 +425,53 @@
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="libs.types.MappingMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">libs.types.</span></span><span class="sig-name descname"><span class="pre">MappingMixin</span></span><a class="headerlink" href="#libs.types.MappingMixin" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>リソースマッピング用Mixin</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.MappingMixin.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#libs.types.MappingMixin.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.MappingMixin.value">
+<span class="sig-name descname"><span class="pre">value</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#libs.types.MappingMixin.value" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="libs.types.MappingMixin.fullname">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fullname</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#libs.types.MappingMixin.fullname" title="Link to this definition">¶</a></dt>
+<dd><p>クラス名を含む名前を返す</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="libs.types.MappingMixin.path">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">path</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Path</span></span><a class="headerlink" href="#libs.types.MappingMixin.path" title="Link to this definition">¶</a></dt>
+<dd><p>リソースファイルパスを返す</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="libs.types.QueryMap">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">libs.types.</span></span><span class="sig-name descname"><span class="pre">QueryMap</span></span><a class="headerlink" href="#libs.types.QueryMap" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>SQLクエリマップ</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="libs.types.QueryMap.QueryType">
-<span class="sig-name descname"><span class="pre">QueryType</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">TypeAlias</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">ForwardRef('CreateTable')</span> <span class="pre">|</span> <span class="pre">ForwardRef('CreateView')</span> <span class="pre">|</span> <span class="pre">ForwardRef('GetInfo')</span> <span class="pre">|</span> <span class="pre">ForwardRef('Summary')</span> <span class="pre">|</span> <span class="pre">ForwardRef('Ranking')</span> <span class="pre">|</span> <span class="pre">ForwardRef('Report')</span> <span class="pre">|</span> <span class="pre">ForwardRef('DB')</span></span><a class="headerlink" href="#libs.types.QueryMap.QueryType" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="libs.types.QueryMap.Types">
+<span class="sig-name descname"><span class="pre">Types</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">TypeAlias</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">ForwardRef('CreateTable')</span> <span class="pre">|</span> <span class="pre">ForwardRef('CreateView')</span> <span class="pre">|</span> <span class="pre">ForwardRef('GetInfo')</span> <span class="pre">|</span> <span class="pre">ForwardRef('Summary')</span> <span class="pre">|</span> <span class="pre">ForwardRef('Ranking')</span> <span class="pre">|</span> <span class="pre">ForwardRef('Report')</span> <span class="pre">|</span> <span class="pre">ForwardRef('DB')</span></span><a class="headerlink" href="#libs.types.QueryMap.Types" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="libs.types.QueryMap.base_path">
+<span class="sig-name descname"><span class="pre">base_path</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Path</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PosixPath('files/queries')</span></span><a class="headerlink" href="#libs.types.QueryMap.base_path" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="libs.types.QueryMap.CreateTable">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CreateTable</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateTable" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="#libs.types.MappingMixin" title="libs.types.MappingMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">MappingMixin</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
 <p>テーブル作成</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="libs.types.QueryMap.CreateTable.MEMBER">
@@ -489,7 +531,7 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="libs.types.QueryMap.CreateView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CreateView</span></span><a class="headerlink" href="#libs.types.QueryMap.CreateView" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="#libs.types.MappingMixin" title="libs.types.MappingMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">MappingMixin</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
 <p>VIEW作成</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="libs.types.QueryMap.CreateView.INDIVIDUAL_RESULTS">
@@ -526,7 +568,7 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="libs.types.QueryMap.GetInfo">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetInfo</span></span><a class="headerlink" href="#libs.types.QueryMap.GetInfo" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="#libs.types.MappingMixin" title="libs.types.MappingMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">MappingMixin</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
 <p>情報取得</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="libs.types.QueryMap.GetInfo.GAME">
@@ -573,7 +615,7 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="libs.types.QueryMap.Summary">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Summary</span></span><a class="headerlink" href="#libs.types.QueryMap.Summary" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="#libs.types.MappingMixin" title="libs.types.MappingMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">MappingMixin</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
 <p>サマリ集計</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="libs.types.QueryMap.Summary.GAMEDATA">
@@ -620,7 +662,7 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="libs.types.QueryMap.Ranking">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Ranking</span></span><a class="headerlink" href="#libs.types.QueryMap.Ranking" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="#libs.types.MappingMixin" title="libs.types.MappingMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">MappingMixin</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
 <p>ランキング集計</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="libs.types.QueryMap.Ranking.RESULTS">
@@ -642,7 +684,7 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="libs.types.QueryMap.Report">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Report</span></span><a class="headerlink" href="#libs.types.QueryMap.Report" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="#libs.types.MappingMixin" title="libs.types.MappingMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">MappingMixin</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
 <p>レポート集計</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="libs.types.QueryMap.Report.PERSONAL_DATA">
@@ -689,7 +731,7 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="libs.types.QueryMap.DB">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DB</span></span><a class="headerlink" href="#libs.types.QueryMap.DB" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<dd><p>Bases: <a class="reference internal" href="#libs.types.MappingMixin" title="libs.types.MappingMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">MappingMixin</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
 <p>データベース操作</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="libs.types.QueryMap.DB.RESULT_INSERT">
@@ -1680,8 +1722,16 @@
     <ul>
 <li><a class="reference internal" href="#">libs.types module</a><ul>
 <li><a class="reference internal" href="#libs.types.MessageType"><code class="docutils literal notranslate"><span class="pre">MessageType</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.MappingMixin"><code class="docutils literal notranslate"><span class="pre">MappingMixin</span></code></a><ul>
+<li><a class="reference internal" href="#libs.types.MappingMixin.name"><code class="docutils literal notranslate"><span class="pre">MappingMixin.name</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.MappingMixin.value"><code class="docutils literal notranslate"><span class="pre">MappingMixin.value</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.MappingMixin.fullname"><code class="docutils literal notranslate"><span class="pre">MappingMixin.fullname</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.MappingMixin.path"><code class="docutils literal notranslate"><span class="pre">MappingMixin.path</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#libs.types.QueryMap"><code class="docutils literal notranslate"><span class="pre">QueryMap</span></code></a><ul>
-<li><a class="reference internal" href="#libs.types.QueryMap.QueryType"><code class="docutils literal notranslate"><span class="pre">QueryMap.QueryType</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.Types"><code class="docutils literal notranslate"><span class="pre">QueryMap.Types</span></code></a></li>
+<li><a class="reference internal" href="#libs.types.QueryMap.base_path"><code class="docutils literal notranslate"><span class="pre">QueryMap.base_path</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.QueryMap.CreateTable"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable</span></code></a><ul>
 <li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.MEMBER"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.MEMBER</span></code></a></li>
 <li><a class="reference internal" href="#libs.types.QueryMap.CreateTable.ALIAS"><code class="docutils literal notranslate"><span class="pre">QueryMap.CreateTable.ALIAS</span></code></a></li>
@@ -2011,8 +2061,8 @@
       </ul>
     </div>  
     <div class="footer">
-      Release Version: 0.22.0.
-      Last updated on 2026-12-18.
+      Release Version: 0.22.1.
+      Last updated on 2026-12-19.
     </div>
 
   </body>
