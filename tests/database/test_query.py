@@ -10,35 +10,12 @@ import pytest
 from libs.domain.placeholder import PlaceholderBuilder
 from libs.types import QueryMap
 
-sql_tables: list[QueryMap.QueryType] = [
-    # 情報取得
-    QueryMap.GetInfo.GAME,
-    QueryMap.GetInfo.RESULTS,
-    QueryMap.GetInfo.MEMBER,
-    QueryMap.GetInfo.TEAM,
-    QueryMap.GetInfo.REMARKS,
-    QueryMap.GetInfo.RECORD,
-    QueryMap.GetInfo.RANK,
-    # 集計
-    QueryMap.Summary.GAMEDATA,
-    QueryMap.Summary.DETAILS,
-    QueryMap.Summary.DETAILS2,
-    QueryMap.Summary.RESULTS,
-    QueryMap.Summary.CONSECUTIVE,
-    QueryMap.Summary.TOTAL,
-    QueryMap.Summary.VERSUS_MATRIX,
-    QueryMap.Ranking.RESULTS,
-    QueryMap.Ranking.RATINGS,
-    QueryMap.Report.PERSONAL_DATA,
-    QueryMap.Report.COUNT_DATA,
-    QueryMap.Report.GAME_STATISTICS,
-    QueryMap.Report.RESULTS_LIST,
-    QueryMap.Report.WINNER,
-    QueryMap.Report.MATRIX_TABLE,
-    QueryMap.Report.COUNT_MOVING,
-    # その他
-    QueryMap.DB.SELECT_ALL_RESULTS,
-]
+sql_tables: list[QueryMap.Types] = []
+sql_tables.extend([x for x in QueryMap.GetInfo])  # 情報取得
+sql_tables.extend([x for x in QueryMap.Summary])  # 集計(サマリ)
+sql_tables.extend([x for x in QueryMap.Ranking])  # 集計(ランキング)
+sql_tables.extend([x for x in QueryMap.Report])  # 集計(レポート)
+sql_tables.append(QueryMap.DB.SELECT_ALL_RESULTS)  # その他
 
 params_tables = {
     "guest_off": {"guest_skip": True},
@@ -83,13 +60,13 @@ params_tables = {
     # "": {"": ""},
 }
 
-query_list = [pytest.param(sql, id=sql.name) for sql in sql_tables]
+query_list = [pytest.param(sql, id=sql.fullname) for sql in sql_tables]
 param_list = [pytest.param(name, flags, id=name) for name, flags in params_tables.items()]
 
 
 @pytest.mark.parametrize("param_name, flags", param_list)
 @pytest.mark.parametrize("query_name", query_list)
-def test_syntax_check(query_name: QueryMap.QueryType, param_name: str, flags: dict[str, Any]) -> None:
+def test_syntax_check(query_name: QueryMap.Types, param_name: str, flags: dict[str, Any]) -> None:
     """
     SQL定義が各条件で読み出し可能であることを検証する。
 
@@ -97,7 +74,7 @@ def test_syntax_check(query_name: QueryMap.QueryType, param_name: str, flags: di
     構文崩れを検出する。
 
     Args:
-        query_name (QueryMap.QueryType): 実行対象のSQLテンプレート。
+        query_name (QueryMap.Types): 実行対象のSQLテンプレート。
         param_name (str): 適用するパラメータパターン名。
         flags (dict[str, Any]): プレースホルダへ反映する条件フラグ。
 

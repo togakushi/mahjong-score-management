@@ -5,6 +5,7 @@ libs/types.py
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from enum import Enum, StrEnum, auto
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, Optional, TypeAlias, TypedDict, Union
 
 if TYPE_CHECKING:
@@ -26,10 +27,27 @@ MessageType: TypeAlias = Union[None, str, "Path", "pd.DataFrame"]
 """
 
 
+class MappingMixin:
+    """リソースマッピング用Mixin"""
+
+    name: str
+    value: str
+
+    @property
+    def fullname(self) -> str:
+        """クラス名を含む名前を返す"""
+        return f"{self.__class__.__name__}.{self.name}"
+
+    @property
+    def path(self) -> Path:
+        """リソースファイルパスを返す"""
+        return QueryMap.base_path / Path(self.value)
+
+
 class QueryMap:
     """SQLクエリマップ"""
 
-    QueryType: TypeAlias = Union[
+    Types: TypeAlias = Union[
         "CreateTable",
         "CreateView",
         "GetInfo",
@@ -39,7 +57,9 @@ class QueryMap:
         "DB",
     ]
 
-    class CreateTable(StrEnum):
+    base_path: Path = Path("files/queries")
+
+    class CreateTable(MappingMixin, StrEnum):
         """テーブル作成"""
 
         MEMBER = "table/member.sql"
@@ -59,7 +79,7 @@ class QueryMap:
         INDEX = "table/index.sql"
         """INDEX作成"""
 
-    class CreateView(StrEnum):
+    class CreateView(MappingMixin, StrEnum):
         """VIEW作成"""
 
         INDIVIDUAL_RESULTS = "view/individual_results.sql"
@@ -68,7 +88,7 @@ class QueryMap:
         REGULATIONS = "view/regulations.sql"
         RECORD_DATA = "view/record_data.sql"
 
-    class GetInfo(StrEnum):
+    class GetInfo(MappingMixin, StrEnum):
         """情報取得"""
 
         GAME = "game.info.sql"
@@ -79,7 +99,7 @@ class QueryMap:
         RECORD = "record.info.sql"
         RANK = "rank.info.sql"
 
-    class Summary(StrEnum):
+    class Summary(MappingMixin, StrEnum):
         """サマリ集計"""
 
         GAMEDATA = "summary/gamedata.sql"
@@ -90,13 +110,13 @@ class QueryMap:
         TOTAL = "summary/total.sql"
         VERSUS_MATRIX = "summary/versus_matrix.sql"
 
-    class Ranking(StrEnum):
+    class Ranking(MappingMixin, StrEnum):
         """ランキング集計"""
 
         RESULTS = "ranking/results.sql"
         RATINGS = "ranking/ratings.sql"
 
-    class Report(StrEnum):
+    class Report(MappingMixin, StrEnum):
         """レポート集計"""
 
         PERSONAL_DATA = "report/personal_data.sql"
@@ -107,7 +127,7 @@ class QueryMap:
         MATRIX_TABLE = "report/matrix_table.sql"
         COUNT_MOVING = "report/count_moving.sql"
 
-    class DB(StrEnum):
+    class DB(MappingMixin, StrEnum):
         """データベース操作"""
 
         #

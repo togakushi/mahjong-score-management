@@ -445,12 +445,12 @@ class PlaceholderBuilder(ParameterData):
 
         return ret_dict
 
-    def read_data(self, keyword: QueryMap.QueryType, anonymization: bool = True) -> pd.DataFrame:
+    def read_data(self, keyword: QueryMap.Types, anonymization: bool = True) -> pd.DataFrame:
         """
         データベースからデータを取得する
 
         Args:
-            keyword (QueryMap.QueryType): SQL選択キーワード
+            keyword (QueryMap.Types): SQL選択キーワード
             anonymization (bool): 匿名化フラグを評価する
 
         Returns:
