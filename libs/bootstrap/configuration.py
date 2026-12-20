@@ -23,6 +23,47 @@ if TYPE_CHECKING:
     from integrations.protocols import MessageParserProtocol
 
 
+def _filter_sys_argv() -> None:
+    """sys.argv から外部ツール固有のオプションを削除する。"""
+    # ipython, jupyter などのプロフィールオプションを削除
+    ipython_options = ["--profile", "--no-startup-message", "--matplotlib"]
+    new_argv = [sys.argv[0]]
+
+    skip_next = False
+    for i, arg in enumerate(sys.argv[1:], 1):
+        if skip_next:
+            skip_next = False
+            continue
+
+        # オプションと値を分離
+        if any(arg.startswith(opt + "=") for opt in ipython_options):
+            continue
+        elif arg in ipython_options:
+            skip_next = True
+            continue
+
+        new_argv.append(arg)
+
+    sys.argv[:] = new_argv
+
+
+def _get_prog_path() -> Path:
+    """実行スクリプトのパスを取得する。"""
+    cwd = Path.cwd()
+
+    # カレントディレクトリにある実行スクリプトをチェック
+    for script in ["app.py", "dbtools.py"]:
+        if (cwd / script).exists():
+            return cwd / script
+
+    prog_path = Path(sys.argv[0]).resolve()
+    if str(cwd) in str(prog_path):
+        # sys.argv[0] がプロジェクト内なら使用
+        return prog_path
+
+    return cwd / "app.py"
+
+
 def arg_parser() -> Args:
     """
     コマンドライン解析
@@ -31,7 +72,8 @@ def arg_parser() -> Args:
         Args : ArgumentParserオブジェクト
 
     """
-    prog_path = Path(sys.argv[0])
+    _filter_sys_argv()
+    prog_path = _get_prog_path()
     project_data = lookup.get_toml_data()
     app_version = str(project_data.get("version", ""))
     app_description = str(project_data.get("description", ""))
