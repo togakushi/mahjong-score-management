@@ -3,6 +3,7 @@ libs/domain/datamodels.py
 """
 
 import logging
+from collections.abc import Callable
 from dataclasses import MISSING, dataclass, field, fields
 from math import ceil
 from typing import TYPE_CHECKING, Any, Literal, Optional, Union
@@ -59,6 +60,18 @@ class Args:
     vacuum: bool
     gen_test_data: int
     testcase: Optional["Path"]
+
+
+@dataclass(frozen=True)
+class DispatchRule:
+    """コマンドディスパッチルールテーブル"""
+
+    name: str
+    """コマンド名"""
+    condition: Callable[[], bool]
+    """オプション状態"""
+    handler: Callable[["MessageParserProtocol"], None]
+    """実行関数"""
 
 
 @dataclass
