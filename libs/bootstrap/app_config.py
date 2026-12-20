@@ -286,8 +286,28 @@ class AppConfig:
 
     def script_exploration(self) -> Path:
         """メインスクリプトが保存される絶対パスを返す。"""
-        cur_dir = Path(sys.argv[0]).absolute().parent
-        for work_dir in cur_dir.parents:
-            if "app.py" in [x.name for x in work_dir.iterdir()]:
-                return work_dir
-        return cur_dir
+        cwd = Path.cwd()
+
+        # カレントディレクトリにある実行スクリプトをチェック
+        for script in ["app.py", "dbtools.py"]:
+            if (cwd / script).exists():
+                return cwd
+
+        # sys.argv[0] がプロジェクトディレクトリに属するかチェック
+        prog_path = Path(sys.argv[0]).absolute()
+        if prog_path.exists() and str(cwd) in str(prog_path):
+            # プロジェクト内のスクリプトなら、その親ディレクトリから探索
+            start_dir = prog_path.parent
+        else:
+            # 外部ツール（ipython など）ならカレントディレクトリから探索
+            start_dir = cwd
+
+        # app.py を探す
+        for work_dir in [start_dir] + list(start_dir.parents):
+            try:
+                if "app.py" in [x.name for x in work_dir.iterdir()]:
+                    return work_dir
+            except OSError:
+                continue
+
+        return start_dir
