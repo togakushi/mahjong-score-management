@@ -7,9 +7,8 @@ from typing import TYPE_CHECKING
 
 import libs.global_value as g
 from libs.commands import deliverables
-from libs.domain.datamodels import CommandAttrs
+from libs.domain.datamodels import CommandAttrs, DispatchRule
 from libs.domain.section import BaseSection
-from libs.types import DispatchRule
 from libs.utils import dictutil
 
 if TYPE_CHECKING:
