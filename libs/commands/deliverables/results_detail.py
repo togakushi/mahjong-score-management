@@ -12,7 +12,7 @@ from table2ascii import Alignment, PresetStyle, table2ascii
 import libs.global_value as g
 from libs.domain.datamodels import GameInfo
 from libs.domain.stats import StatsInfo
-from libs.functions import badge, message
+from libs.functions import adjusting, badge, message
 from libs.types import QueryMap, StyleOptions
 from libs.utils import converter, dictutil, textutil
 
@@ -74,7 +74,7 @@ def aggregation(m: "MessageParserProtocol") -> None:
         {  # 座席データ
             "席": ["東家", "南家", "西家", "北家"][: g.params.mode],
             "順位分布": game_info.stats.rank_distr_list2,
-            "平均順位": [f"{x:.2f}".replace("0.00", "-.--") for x in game_info.stats.rank_avg_list],
+            "平均順位": [f"{x:.2f}" for x in game_info.stats.rank_avg_list],
             "トビ": game_info.stats.flying_list,
             "役満和了": game_info.stats.yakuman_list,
         }
@@ -471,7 +471,15 @@ def df_to_seat_data(df: pd.DataFrame) -> str:
     df = df.filter(items=filter_items).rename(columns={"席": "# 席：", "トビ": "/ トビ", "役満和了": "/ 役満 #"})
 
     #
-    tbl = df.to_markdown(tablefmt="tsv", index=False).replace("0.00", "-.--").replace(" \t", "")
+    tbl = (
+        df.to_markdown(
+            tablefmt="tsv",
+            floatfmt=adjusting.floatfmt(df),
+            index=False,
+        )
+        .replace("0.00", "-.--")
+        .replace(" \t", "")
+    )
     return f"{tbl}\n"
 
 
