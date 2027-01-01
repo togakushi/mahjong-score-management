@@ -280,6 +280,8 @@ class StyleOptions:
         """レーティングデータ"""
         GAME_STATISTICS = auto()
         """ゲーム統計表"""
+        MATRIX_TABLE = auto()
+        """対局対戦マトリクス"""
 
         # メモ
         REMARKS_REGULATION = auto()
