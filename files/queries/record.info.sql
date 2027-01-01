@@ -1,6 +1,13 @@
 --record.info.sql
 with filtered_data as (
-    select * from record_data
+    select
+	  playtime,
+	  case when guest = 0 then player_name else player_name || '(*)' end as player_name, -- ゲスト無効
+	  seat,
+	  cond,
+	  grp,
+	  ok
+    from record_data
     where mode = :mode and seat <= :mode
     and rule_version in (<<rule_list>>)
     and playtime between :starttime and :endtime
