@@ -18,8 +18,7 @@ from libs.utils.timekit import ExtendedDatetime as ExtDt
 
 if TYPE_CHECKING:
     from integrations.protocols import MessageParserProtocol
-    from libs.domain.score import GameResult
-    from libs.types import RemarkDict
+    from libs.domain.score import GameResult, RemarkDict
 
 
 def db_insert(detection: "GameResult", m: "MessageParserProtocol") -> int:

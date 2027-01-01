@@ -377,21 +377,6 @@ class StyleOptions:
         return asdict(self)
 
 
-class RemarkDict(TypedDict, total=False):
-    """メモ格納用辞書"""
-
-    thread_ts: str
-    """ゲーム終了時間"""
-    event_ts: str
-    """メモ記録時間"""
-    name: str
-    """記録対象プレイヤー名"""
-    matter: str
-    """記録内容"""
-    source: str
-    """データ入力元識別子"""
-
-
 class RankTableDict(TypedDict):
     """昇段ポイント計算テーブル用辞書"""
 

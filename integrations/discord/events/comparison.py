@@ -12,9 +12,9 @@ from discord.channel import TextChannel
 import libs.global_value as g
 from libs.domain import modify
 from libs.domain.datamodels import ComparisonResults
-from libs.domain.score import GameResult
+from libs.domain.score import GameResult, RemarkDict
 from libs.functions import lookup, validator
-from libs.types import ActionStatus, CommandType, RemarkDict, StyleOptions
+from libs.types import ActionStatus, CommandType, StyleOptions
 from libs.utils import textutil
 from libs.utils.timekit import ExtendedDatetime as ExtDt
 

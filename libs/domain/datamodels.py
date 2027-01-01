@@ -20,8 +20,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from integrations.protocols import MessageParserProtocol
-    from libs.domain.score import GameResult
-    from libs.types import RemarkDict
+    from libs.domain.score import GameResult, RemarkDict
 
 
 @dataclass
