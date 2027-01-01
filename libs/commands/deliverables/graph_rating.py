@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import plotly.express as px  # type: ignore
 
 import libs.global_value as g
-from libs.commands.deliverables.rating_calc import calculation_rating
+from libs.commands.deliverables.rating import calculation_rating
 from libs.domain.datamodels import GameInfo
 from libs.functions import message
 from libs.types import QueryMap, StyleOptions

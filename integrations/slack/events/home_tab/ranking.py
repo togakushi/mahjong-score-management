@@ -135,7 +135,7 @@ def register_ranking_handlers(app: "App", adapter: ServiceAdapter) -> None:
         app_msg.pop()
         app_msg.append("集計完了")
 
-        deliverables.ranking_calc.aggregation(m)
+        deliverables.ranking.aggregation(m)
         adapter.api.post(m)
 
         ui_parts.update_view(adapter, m, app_msg)

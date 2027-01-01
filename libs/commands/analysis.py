@@ -33,7 +33,7 @@ COMMAND_DISPATCHER = [
     DispatchRule(
         "レーティング表",
         lambda: g.params.rating,
-        deliverables.rating_calc.aggregation,
+        deliverables.rating.aggregation,
     ),
     DispatchRule(
         "順位素点相関図",
@@ -63,7 +63,7 @@ COMMAND_DISPATCHER = [
     DispatchRule(
         "ランキング",
         lambda: True,
-        deliverables.ranking_calc.aggregation,
+        deliverables.ranking.aggregation,
     ),
 ]
 
