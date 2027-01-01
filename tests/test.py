@@ -210,11 +210,11 @@ def test_pattern(flag: dict[str, Any], test_case: str, sec: str, pattern: str, a
             case "ranking":
                 m.data.text = f"{g.cfg.analysis.commandwords_list[0]} {' '.join(add_argument)}"
                 g.params = dictutil.placeholder(g.cfg.analysis, m)
-                deliverables.ranking_calc.aggregation(m)
+                deliverables.ranking.aggregation(m)
 
                 pprint(
                     [
-                        "exec: deliverables.ranking_calc.aggregation()",
+                        "exec: deliverables.ranking.aggregation()",
                         f"{g.params=}" if flag.get("dump") else "g.params={...}",
                     ],
                     width=120,

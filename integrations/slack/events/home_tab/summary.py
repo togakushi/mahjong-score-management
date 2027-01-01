@@ -141,7 +141,7 @@ def register_summary_handlers(app: "App", adapter: ServiceAdapter) -> None:
                 adapter.api.post(m)
             case "rating":
                 g.params.command = "ranking"
-                deliverables.rating_calc.aggregation(m)
+                deliverables.rating.aggregation(m)
                 adapter.api.post(m)
             case _:
                 if g.params.comparisons:

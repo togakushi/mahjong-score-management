@@ -5,8 +5,8 @@
 - :doc:`libs.commands.deliverables.results_summary`: 成績サマリを集計
 - :doc:`libs.commands.deliverables.results_consecutive`: 連続戦の集計
 - :doc:`libs.commands.deliverables.versus`: 直接対戦成績を集計
-- :doc:`libs.commands.deliverables.ranking_calc`: ランキングを集計
-- :doc:`libs.commands.deliverables.rating_calc`: レーティングを集計
+- :doc:`libs.commands.deliverables.ranking`: ランキングを集計
+- :doc:`libs.commands.deliverables.rating`: レーティングを集計
 - :doc:`libs.commands.deliverables.score_deviation`: 素点分析表を生成
 - :doc:`libs.commands.deliverables.graph_personal`: 個人/チーム/統計グラフを生成
 - :doc:`libs.commands.deliverables.graph_rating`: レーティング推移グラフを生成
@@ -26,8 +26,8 @@ from . import (
     graph_regression,
     graph_summary,
     matrix,
-    ranking_calc,
-    rating_calc,
+    ranking,
+    rating,
     results_consecutive,
     results_detail,
     results_summary,
@@ -45,8 +45,8 @@ __all__ = [
     "graph_regression",
     "graph_summary",
     "matrix",
-    "ranking_calc",
-    "rating_calc",
+    "ranking",
+    "rating",
     "results_consecutive",
     "results_detail",
     "results_summary",
