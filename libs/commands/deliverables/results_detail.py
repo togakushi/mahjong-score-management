@@ -211,7 +211,7 @@ def stats_list(m: "MessageParserProtocol") -> None:
 
     for name in result_df.query("id==0").sort_values("total_point", ascending=False)["name"]:
         work_stats = StatsInfo()
-        if str(name) not in g.params.player_list:
+        if g.params.unregistered_replace and str(name) not in g.params.player_list:
             continue
         work_stats.set_parameter(**g.params.placeholder())
         work_stats.name = str(name)
