@@ -19,8 +19,8 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from integrations.protocols import MessageParserProtocol
+    from libs.domain.score import RemarkDict
     from libs.domain.section import CommandClassType
-    from libs.types import RemarkDict
 
 
 def search_db_score(first_ts: float) -> list[GameResult]:

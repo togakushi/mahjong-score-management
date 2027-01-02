@@ -17,7 +17,7 @@ from libs.utils.timekit import ExtendedDatetime as ExtDt
 if TYPE_CHECKING:
     from integrations.protocols import MessageParserProtocol
     from integrations.slack.adapter import ServiceAdapter
-    from libs.types import RemarkDict
+    from libs.domain.score import RemarkDict
 
 
 def main(m: "MessageParserProtocol") -> None:
